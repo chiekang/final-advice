@@ -38,7 +38,7 @@ Slides show their sources at the bottom. A few things to know:
 - Apple prices are split-adjusted. The "about 80 times" figure since the 2007 iPhone launch uses a launch-day price from memory and is **not fully verified**.
 - The Wall Street video slide embeds a TikTok video. It needs internet and may not play on every classroom computer.
 - The second Buffett quote ("The world will not change for you...") has no confirmed source.
-- Scam figures for Taiwan are 2025 numbers from the national anti-fraud statistics.
+- Taiwan scam numbers are 2025 figures (see the source line on the slide). The ranking by scam type is for December 2025 only, not the full year.
 - Speaker notes are included on purpose, for students to read.
 
 ## Update
