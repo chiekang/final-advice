@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three last pieces of advice</title>
+<meta name="claude:search" content="A 43-slide animated class presentation told as one story about a student's first NT$30,000 paycheck, in three acts on a dark stage: red for Rule 1 (don't lose money: gambling, leverage, meme coins, Ponzi, the Aofeng case, phone and job scams, four red flags), green for Rule 2 (put money in the right place: fair returns, the snowball, the rule of 72, market weather) and purple for Rule 3 (invest in yourself: income, the salary ladder, world pay, AI). Click or use the arrow keys to step through; N shows bilingual speaker notes, P a presenter view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE   the last lecture, told as one story: your first NT$30,000 paycheck
+   IDEA    three things happen to that money: someone wants it, it needs a home, it is too small
+   PICTURE one moving object per slide; the gold banknote returns at every turn
+   COLOUR  night stage; red = Rule 1, green = Rule 2, purple = Rule 3, gold = your money
+   TYPE    Poppins 900 for headlines and numbers, Nunito for everything else, nothing under 22px */
+:root{--bg:#0e0d1a;--bg2:#1a1830;--ink:#fff;--soft:#b9b6d3;--r1:#ff4d5e;--r2:#22d48a;--r3:#9b87ff;--gold:#ffcf3f;--a:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Nunito',sans-serif;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:center;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:110px 130px 120px;overflow:hidden;background:var(--bg)}
+.slide.enter{animation:sin .6s cubic-bezier(.2,.8,.2,1) both}
+.slide.leave{animation:sout .3s ease both}
+@keyframes sin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes sout{to{opacity:0}}
+.s1{--a:var(--r1)}.s2{--a:var(--r2)}.s3{--a:var(--r3)}
+.slide.s1::before,.slide.s2::before,.slide.s3::before{content:'';position:absolute;right:-300px;top:-300px;width:900px;height:900px;border-radius:50%;background:var(--a);filter:blur(200px);opacity:.22;pointer-events:none}
+.full{background:var(--a)!important}
+.full::before{display:none}
+.kick{font:900 28px 'Nunito',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:14px}
+h1{font:900 130px/1 'Poppins',sans-serif;letter-spacing:-.035em;margin:0}
+h2{font:900 78px/1.05 'Poppins',sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2 em,h1 em{font-style:normal;color:var(--a)}
+.dek{font:700 36px/1.35 'Nunito',sans-serif;color:var(--soft);margin-top:16px}
+.abs{position:absolute}
+.big{font:900 170px/.92 'Poppins',sans-serif;letter-spacing:-.04em}
+.num{font:900 90px/1 'Poppins',sans-serif;letter-spacing:-.03em}
+.pill{display:inline-block;padding:12px 30px;border-radius:60px;font:900 36px 'Poppins',sans-serif;background:var(--a);color:#fff}
+.card{background:var(--bg2);border:3px solid rgba(255,255,255,.08);border-radius:32px;padding:30px 34px}
+.card h3{font:900 44px/1.1 'Poppins',sans-serif;margin:0 0 10px}
+.card p{font:700 30px/1.35 'Nunito',sans-serif;color:var(--soft);margin:0}
+.card .n{font:900 70px/1 'Poppins',sans-serif;color:var(--a)}
+.bridge{position:absolute;left:130px;right:130px;bottom:96px;font:900 40px 'Poppins',sans-serif;color:var(--a);display:flex;align-items:center;gap:20px}
+.bridge::after{content:'\2192';font-size:48px}
+.src{position:absolute;left:130px;right:130px;bottom:92px;font:700 22px 'Nunito',sans-serif;color:#8d8aab}
+/* reveal */
+.st{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.st.pop{transform:scale(.3)}
+.st.left{transform:translateX(-240px)}
+.st.right{transform:translateX(240px)}
+.st.slam{transform:rotate(-8deg) scale(3);transition:opacity .15s,transform .4s cubic-bezier(.5,1.8,.6,1)}
+.st.on{opacity:1;transform:none}
+.st.slam.on{transform:rotate(-8deg)}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translate(calc(-50% - 16px),-50%) scale(var(--sc))}40%,80%{transform:translate(calc(-50% + 16px),-50%) scale(var(--sc))}}
+.flash::after{content:'';position:absolute;inset:0;background:var(--r1);animation:flash .6s both;pointer-events:none}
+@keyframes flash{from{opacity:.55}to{opacity:0}}
+.stamp{display:inline-block;border:8px solid var(--r1);color:var(--r1);border-radius:22px;padding:4px 30px;font:900 68px 'Poppins',sans-serif;letter-spacing:.02em;white-space:nowrap}
+/* banknote */
+.pgn{position:absolute;right:36px;top:28px;z-index:50;min-width:84px;padding:6px 18px;border-radius:40px;background:rgba(0,0,0,.55);color:#fff;font:900 38px Poppins,sans-serif;text-align:center;border:3px solid rgba(255,255,255,.6)}
+.bill{position:absolute;width:760px;height:400px;border-radius:34px;background:linear-gradient(135deg,#ffe27a,#ffb627);color:#3b2a00;box-shadow:0 40px 120px rgba(255,190,40,.35),inset 0 0 0 10px rgba(255,255,255,.35);padding:46px 54px;overflow:hidden;transform-origin:center}
+.bill::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 3.5s 1s ease-in-out infinite}
+.bill small{font:900 30px 'Nunito',sans-serif;letter-spacing:.1em}
+.bill b{display:block;font:900 118px/1 'Poppins',sans-serif;letter-spacing:-.03em;margin-top:40px}
+.bill i{position:absolute;right:46px;top:34px;width:120px;height:120px;border-radius:50%;border:8px solid rgba(59,42,0,.35);display:grid;place-items:center;font:900 46px 'Poppins',sans-serif;font-style:normal;color:rgba(59,42,0,.45)}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+.floaty{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -22px}}
+.jitter{animation:jit .35s steps(2) infinite}
+@keyframes jit{0%{translate:-4px 2px}50%{translate:4px -2px}100%{translate:-2px -3px}}
+/* progress */
+.pg{position:absolute;left:130px;right:130px;bottom:30px;display:flex;gap:28px;z-index:6}
+.seg{flex:1;--c:var(--r1)}.seg.s2{--c:var(--r2)}.seg.s3{--c:var(--r3)}
+.seg b{display:block;font:900 22px 'Nunito',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c);opacity:.5;margin-bottom:8px}
+.seg.now b{opacity:1}
+.seg .tr{height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.seg .tr i{display:block;height:100%;border-radius:8px;background:var(--c);transform-origin:left;animation:fillg .9s .25s cubic-bezier(.34,1.2,.64,1) both;box-shadow:0 0 20px var(--c)}
+@keyframes fillg{from{transform:scaleX(0)}to{transform:none}}
+.full .seg .tr{background:rgba(0,0,0,.2)}.full .seg b{color:#fff}.full .seg .tr i{background:#fff;box-shadow:none}
+/* slide-specific */
+.sp{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 34px;height:92px;border-radius:22px;background:var(--bg2);border:3px solid rgba(255,77,94,.5);font:800 36px Nunito;color:#fff}.sp b{font:900 38px Poppins;color:var(--r1);white-space:nowrap}
+
+.three{position:relative;font:900 620px/.8 'Poppins',sans-serif;letter-spacing:-.05em;width:420px;height:520px}
+.three span{position:absolute;left:0;top:0;mix-blend-mode:screen}
+.three span:nth-child(1){color:var(--r1);animation:t1 4s ease-in-out infinite}
+.three span:nth-child(2){color:var(--r2);animation:t2 4s ease-in-out infinite}
+.three span:nth-child(3){color:var(--r3);animation:t3 4s ease-in-out infinite}
+@keyframes t1{0%,100%{transform:translate(-22px,-14px)}50%{transform:translate(-8px,-4px)}}
+@keyframes t2{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,6px)}}
+@keyframes t3{0%,100%{transform:translate(22px,14px)}50%{transform:translate(10px,4px)}}
+.q{display:flex;align-items:center;gap:30px;padding:28px 34px;border-radius:30px;background:rgba(255,255,255,.06);border:3px solid var(--c)}
+.q i{flex:none;width:96px;height:96px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:900 56px 'Poppins',sans-serif;font-style:normal;color:var(--bg)}
+.q div{font:900 46px/1.15 'Poppins',sans-serif}
+.q small{display:block;font:800 28px 'Nunito',sans-serif;color:var(--soft);margin-top:6px}
+.tagx{position:absolute;padding:18px 34px;border-radius:60px;background:#fff;color:var(--bg);font:900 44px 'Poppins',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35);white-space:nowrap}
+.col{position:absolute;bottom:0;width:250px;border-radius:24px 24px 0 0;transition:height 1.1s cubic-bezier(.65,0,.35,1)}
+.lab{position:absolute;bottom:-58px;width:250px;text-align:center;font:800 28px 'Nunito',sans-serif;color:var(--soft)}
+.val{position:absolute;width:250px;text-align:center;font:900 60px 'Poppins',sans-serif;transition:bottom 1.1s cubic-bezier(.65,0,.35,1),opacity .4s}
+.btn{width:290px;height:290px;border-radius:50%;display:grid;place-items:center;text-align:center;font:900 54px/1 'Poppins',sans-serif;box-shadow:0 22px 0 rgba(0,0,0,.35),0 30px 80px var(--g);animation:pulse 1.6s ease-in-out infinite}
+.btn small{display:block;font:800 26px/1.3 'Nunito',sans-serif;margin-top:10px}
+@keyframes pulse{50%{transform:translateY(-8px)}}
+.dt{display:block;width:34px;height:34px;border-radius:50%;background:var(--gold);transition:background .5s,transform .5s}.dt.out{background:var(--r1);transform:scale(.55)}
+.mg{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;align-items:center;gap:16px;font:800 28px 'Nunito',sans-serif;color:var(--soft);height:46px}
+.mg i{display:block;height:28px;border-radius:14px;background:#6e6a92;width:0;transition:width .5s cubic-bezier(.34,1.3,.64,1)}
+.on .mg i{width:var(--w)}
+.mg b{font:900 32px 'Poppins',sans-serif;color:#fff;text-align:right}
+.tower{position:absolute;left:220px;bottom:190px;width:300px;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.blk{height:20px;margin-top:4px;border-radius:6px;background:#5c5880;transition:transform 1.1s cubic-bezier(.55,0,.8,.4),opacity 1s,background .4s,height .9s .5s;transition-delay:var(--d)}
+.blk.mine{height:44px;background:var(--gold);box-shadow:0 0 40px rgba(255,207,63,.6)}
+.up .tower{transform:translateY(-40px)}
+.up .blk:not(.mine){background:#3fbf86}
+.crash .blk:not(.mine){transform:translate(var(--x),900px) rotate(var(--r));opacity:0}
+.crash .blk.mine{background:var(--gold);box-shadow:none;height:72px!important}
+.phone{position:absolute;width:560px;height:900px;border-radius:70px;background:#1d1b30;border:14px solid #2d2a48;box-shadow:0 50px 140px rgba(0,0,0,.6);padding:90px 30px 30px;overflow:hidden}
+.phone::before{content:'';position:absolute;left:50%;top:22px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#0b0a14}
+.who{display:flex;align-items:center;gap:18px;padding-bottom:20px;border-bottom:2px solid rgba(255,255,255,.08);margin-bottom:24px}
+.who i{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffcf3f,#ff4d5e);display:grid;place-items:center;font:900 34px 'Poppins',sans-serif;font-style:normal}
+.who b{font:900 30px 'Nunito',sans-serif;display:block}.who small{font:800 22px 'Nunito',sans-serif;color:var(--r2)}
+.bub{background:#2f2c4b;border-radius:30px 30px 30px 8px;padding:20px 24px;font:800 30px/1.3 'Nunito',sans-serif;margin-bottom:18px;max-width:460px;transform-origin:left bottom}
+.ntf{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.1);border-radius:28px;padding:16px 20px;margin-bottom:14px;transform-origin:top}
+.ntf .ic{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:36px}
+.ntf b{display:block;font:900 22px 'Nunito',sans-serif;color:var(--soft)}
+.ntf p{margin:2px 0 0;font:800 25px/1.22 'Nunito',sans-serif}
+.clock{text-align:center;font:900 84px/1 'Poppins',sans-serif;margin:0 0 20px}
+.flg{display:flex;align-items:center;gap:30px}
+.flg b{flex:none;width:136px;height:136px;border-radius:30px;background:var(--r1);display:grid;place-items:center;font:900 92px 'Poppins',sans-serif;box-shadow:0 0 60px rgba(255,77,94,.5)}
+.flg div{font:900 58px/1 'Poppins',sans-serif}
+.flg small{display:block;font:800 29px 'Nunito',sans-serif;color:var(--soft);margin-top:8px}
+.pyr{position:absolute;right:150px;top:150px;width:840px;height:640px}
+.pr{display:flex;justify-content:center;gap:16px;margin-bottom:34px}
+.dot{width:var(--sz);height:var(--sz);border-radius:50%;background:var(--c,#d8d4f0);transition:transform 1.3s cubic-bezier(.55,0,.8,.4),opacity 1s;transition-delay:var(--d)}
+.fall .dot{transform:translate(var(--x),900px) rotate(var(--r));opacity:0}
+.chip{position:absolute;padding:16px 30px;border-radius:60px;font:900 34px 'Poppins',sans-serif;border:4px solid #fff;color:#fff;white-space:nowrap}
+.chip.solid{background:#fff;color:#0a7a4c}
+.vb{position:absolute;bottom:0;width:150px;border-radius:20px 20px 0 0;background:var(--r2);height:0;transition:height 1s cubic-bezier(.34,1.3,.64,1)}
+.on>.vb{height:var(--h)}
+.st.bar{transform:none;transition:opacity .2s}.bar .vv{opacity:0;transition:opacity .4s}.bar.on .vv{opacity:1;transition-delay:.8s}.bar .nb{height:0;transition:height .8s ease-out}.bar.on .nb{height:44px}
+.vl{position:absolute;width:190px;text-align:center;font:800 25px/1.2 'Nunito',sans-serif;color:var(--soft)}
+.vv{position:absolute;width:190px;text-align:center;font:900 46px 'Poppins',sans-serif}
+.scam{background:repeating-linear-gradient(45deg,var(--r1) 0 18px,#7a1f2b 18px 36px)!important;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{filter:brightness(1.5)}}
+.r72{display:grid;grid-template-columns:150px 330px minmax(0,1fr) 220px;align-items:center;gap:24px;height:110px;border-bottom:2px solid rgba(255,255,255,.08)}
+.r72 .p{font:900 74px 'Poppins',sans-serif;color:var(--r2)}
+.r72 .w{font:800 32px 'Nunito',sans-serif;color:var(--soft)}
+.r72 .tl{height:34px;border-radius:18px;background:var(--r2);width:0;transition:width 1s cubic-bezier(.34,1.2,.64,1)}
+.r72.on .tl{width:var(--w)}
+.r72 .y{font:900 50px 'Poppins',sans-serif;text-align:right}
+.wx{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));grid-template-rows:56px repeat(2,250px);gap:20px;width:1100px}
+.wx .h{font:900 28px 'Nunito',sans-serif;color:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center}
+.wx .cl{border-radius:32px;padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.wx .cl span{position:absolute;right:20px;top:6px;font-size:120px}
+.wx .cl b{font:900 56px 'Poppins',sans-serif}
+.wx .cl p{margin:0;font:800 30px/1.25 'Nunito',sans-serif}
+.race{display:grid;grid-template-columns:330px minmax(0,1fr) 380px;gap:26px;align-items:center;height:120px}
+.race .w{font:900 40px 'Poppins',sans-serif;justify-self:start}
+.race .tr2{height:60px;border-radius:30px;background:rgba(255,255,255,.08);overflow:hidden}
+.race .tr2 i{display:block;height:100%;border-radius:30px;width:0;transition:width 1.6s cubic-bezier(.3,0,.2,1)}
+.race.on .tr2 i{width:var(--w)}
+.race .v{font:900 60px 'Poppins',sans-serif;text-align:right}
+.strike{position:relative}.strike::after{content:'';position:absolute;left:-10px;right:-10px;top:50%;height:10px;border-radius:5px;background:var(--r1);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.cut .strike::after{transform:scaleX(1)}
+.tw{background:#fff;color:#14131f;border-radius:36px;padding:40px 46px;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.tw .who2{display:flex;gap:20px;align-items:center;margin-bottom:24px}
+.tw .av{width:84px;height:84px;border-radius:50%;background:var(--r3);color:#fff;display:grid;place-items:center;font:900 34px 'Poppins',sans-serif}
+.tw .who2 b{font:900 32px 'Nunito',sans-serif;display:block}.tw .who2 small{font:700 24px 'Nunito',sans-serif;color:#666}
+.tw p{font:700 36px/1.38 'Nunito',sans-serif;margin:0 0 18px}
+.coin{display:inline-block;width:56px;height:20px;border-radius:50%;background:var(--gold);box-shadow:0 4px 0 #b88a10;margin:-6px 0}
+.stair{position:absolute;left:130px;right:130px;bottom:170px;height:620px}
+.step{position:absolute;bottom:0;width:250px;background:linear-gradient(180deg,var(--r3),#5e48d6);border-radius:18px 18px 0 0}
+.step .sl{position:absolute;bottom:-66px;left:0;right:0;text-align:center;font:900 30px 'Poppins',sans-serif}
+.step .sl small{display:block;font:800 22px 'Nunito',sans-serif;color:var(--soft)}
+.step .pc{position:absolute;top:-62px;left:0;right:0;text-align:center;font:900 46px 'Poppins',sans-serif;color:var(--gold);opacity:0;transition:opacity .4s .5s}
+.step.on .pc{opacity:1}
+.walker{position:absolute;font-size:110px;line-height:1;transition:left .8s cubic-bezier(.34,1.3,.64,1),bottom .8s cubic-bezier(.34,1.3,.64,1);filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.wb{display:grid;grid-template-columns:90px 520px minmax(0,1fr) 320px;gap:22px;align-items:center;height:88px;border-bottom:2px solid rgba(255,255,255,.08)}
+.wb .f{font-size:56px}
+.wb span{font:800 32px 'Nunito',sans-serif}
+.wb i{display:block;height:36px;border-radius:18px;background:var(--r3);width:0;transition:width 1s cubic-bezier(.34,1.2,.64,1)}
+.wb.on i{width:var(--w)}
+.wb.tw2 i{background:#6e6a92}
+.wb b{font:900 40px 'Poppins',sans-serif;text-align:right}
+.ai{display:flex;align-items:center;gap:26px;font:900 60px 'Poppins',sans-serif}
+.ai span{font-size:110px}
+.cal{width:420px;border-radius:40px;overflow:hidden;background:#fff;color:#14131f;text-align:center;box-shadow:0 40px 100px rgba(0,0,0,.5);animation:calin 1.2s cubic-bezier(.34,1.56,.64,1) both}
+.cal div{background:var(--r1);color:#fff;font:900 54px 'Poppins',sans-serif;padding:20px}
+.cal b{display:block;font:900 260px/1.1 'Poppins',sans-serif;letter-spacing:-.04em}
+@keyframes calin{from{transform:rotateX(90deg) translateY(-200px);opacity:0}}
+.todo{display:flex;align-items:center;gap:30px;height:104px;border-bottom:2px solid rgba(255,255,255,.08);font:900 46px 'Poppins',sans-serif;color:#77749a;transition:color .3s}
+.todo i{flex:none;width:72px;height:72px;border-radius:50%;border:5px solid #4b4870;display:grid;place-items:center;font-style:normal;font-size:44px;color:transparent;transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+.todo.on{color:#fff}.todo.on i{background:var(--r2);border-color:var(--r2);color:#fff;transform:scale(1.15)}
+.ppl{position:absolute;border-radius:50%;display:grid;place-items:center;font:900 30px 'Poppins',sans-serif;color:#fff}
+/* UI */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(10,9,20,.96);color:#eceaf8;padding:16px 26px;font:600 18px/1.55 'Nunito',sans-serif;display:none;z-index:20}
+#notes.on{display:block}
+#notes .m{font:800 13px 'Nunito',sans-serif;color:var(--gold);margin-bottom:6px}
+#blk{position:fixed;inset:0;background:#000;display:none;z-index:50}#blk.on{display:block}
+#over{position:fixed;inset:0;background:rgba(8,7,16,.97);display:none;overflow:auto;padding:30px;z-index:40}
+#over.on{display:block}
+#over .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+#over .t{border-radius:16px;padding:16px 18px;background:#1a1830;border-left:8px solid var(--c);cursor:pointer;font:800 17px/1.3 'Nunito',sans-serif;color:#eceaf8}
+#over .t u{display:block;text-decoration:none;font:900 26px 'Poppins',sans-serif;color:var(--c)}
+#over .t.cur{outline:3px solid var(--gold)}
+#pres{position:fixed;top:0;right:0;bottom:0;width:34vw;background:#12111f;color:#eceaf8;display:none;z-index:30;padding:22px 26px;overflow:auto;font-family:'Nunito',sans-serif}
+#pres .tm{font:900 54px 'Poppins',sans-serif;color:var(--gold);cursor:pointer}
+#pres .cnt{font:800 18px 'Nunito',sans-serif;color:#b9b6d3;margin:6px 0 14px}
+#pres .nt{font:600 20px/1.55 'Nunito',sans-serif}
+#pres .nx{margin-top:18px;padding-top:14px;border-top:1px solid #333;font:800 18px 'Nunito',sans-serif;color:#b9b6d3}
+body.pres #pres{display:block}
+#hint{position:fixed;left:12px;bottom:8px;font:700 12px 'Nunito',sans-serif;color:#5d5a80;z-index:10}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="notes"></div>
+<div id="over"><div class="g"></div></div>
+<div id="pres"><div class="tm" title="click to reset">00:00</div><div class="cnt"></div><div class="nt"></div><div class="nx"></div></div>
+<div id="blk"></div>
+<div id="hint">&rarr; next · N notes · P presenter · O overview · B black · F fullscreen</div>
+<script>
+{
+const S=[];
+const add=(sec,title,steps,html,notes,fx)=>S.push({sec,title,steps,html,notes,fx});
+const BILL=(x,y,s,rot,cls)=>'<div class="bill '+(cls||'')+'" style="left:'+x+'px;top:'+y+'px;transform:rotate('+(rot||0)+'deg) scale('+s+')"><small>THE BANK OF YOU</small><b>NT$30,000</b><i>1st</i></div>';
+const N=(en,zh)=>'EN: '+en+'<br>中: '+zh;
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+
+/* 1 cover */
+add(0,'Three last pieces of advice',0,
+`<div class="abs" style="left:150px;top:230px"><div class="three"><span>3</span><span>3</span><span>3</span></div></div>
+<div class="abs" style="left:700px;top:250px;right:130px"><div class="kick" style="color:var(--gold)">Our last lecture</div><div style="font:900 150px/1.02 Poppins;letter-spacing:-.035em">last pieces<br>of advice.</div><div class="dek" style="margin-top:40px">Financial Market &amp; Global Business · 17 December 2026</div></div>`,
+N('Opening. Today is our last lecture, and I want to leave you three pieces of advice. If you like, quote: "Either you are running for food, or you are running from becoming food." The world will not wait for you, so run, don\'t walk.','開場。今天是最後一堂課，我想留給大家三個建議。可以順便引用：「你不是在追逐食物，就是在逃避成為食物。」世界不會等你，所以要跑，不要走。'));
+
+/* 2 hook */
+add(0,'Your first paycheck',1,
+`<div class="kick" style="color:var(--gold)">Your first paycheck</div><h1 style="font-size:96px;line-height:1.05;margin-top:4px">How to <span style="color:var(--gold)">grow</span> your NT$30,000?</h1>
+<div class="abs" style="left:560px;top:380px;width:800px;height:450px;border-radius:50%;background:#ffb627;filter:blur(140px);opacity:.35"></div>
+<div id="zb" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:950px 610px;z-index:20;pointer-events:none">${BILL(560,400,1.1,-5,'floaty')}</div>`,
+N('This is the story of today. Imagine you just got your first salary, NT$30,000. How do you make it grow? Do not reveal the answer yet. Click once: the banknote zooms until it fills the screen, then we jump straight into Rule 1. We will follow this banknote all class.','這是今天的故事主軸：想像你剛領到第一份薪水三萬元。要怎麼讓它變多？先不要劇透答案。按一下：鈔票會一直放大到占滿整個螢幕，然後自動進入 Rule 1。整堂課我們都跟著這張鈔票走。'),
+(e2,k2,fwd)=>{const w=e2.querySelector('#zb'),tx=w.querySelectorAll('.bill b,.bill small,.bill i');if(k2>=1&&fwd){w.style.transition='transform 1.1s cubic-bezier(.55,0,.85,.4)';tx.forEach(t=>{t.style.transition='opacity .5s .45s';t.style.opacity=0});requestAnimationFrame(()=>{w.style.transform='scale(3.6)'});setTimeout(()=>{if(cur===1&&k===1){window._flood=1;next()}},1150)}else{w.style.transition='none';w.style.transform='scale(1)';tx.forEach(t=>{t.style.transition='none';t.style.opacity=1})}});
+
+/* 3 rule 1 opener */
+add(1,'Rule 1: Don\'t lose money',4,
+`<div class="kick" style="color:#fff;opacity:.8">Rule 1</div><h1 style="font-size:150px">Don't lose<br>money.</h1>
+<div style="font:900 44px/1.3 Poppins;margin-top:50px;max-width:820px">"Rule No. 1: never lose money. Rule No. 2: never forget Rule No. 1."</div><div style="font:800 30px Nunito;margin-top:12px;opacity:.85">Warren Buffett</div>
+<div id="rb" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;transform-origin:1420px 560px;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .7s">${BILL(1040,360,.9,5,'jitter')}</div><div id="rp" style="position:absolute;left:1230px;top:735px;font:900 60px Poppins;color:#fff;opacity:0;z-index:6;text-shadow:0 4px 20px rgba(0,0,0,.4)"></div>
+<div class="tagx st right" data-s="1" style="left:1050px;top:220px">&#127922; Gambling</div>
+<div class="tagx st right" data-s="2" style="left:1380px;top:790px">&#128184; Borrowing</div>
+<div class="tagx st right" data-s="3" style="left:1000px;top:800px">&#129399; Scams</div>
+<div class="tagx st right" data-s="4" style="left:1415px;top:240px">&#128717;&#65039; Overspending</div>`,
+N('Buffett\'s most famous rule. It does not mean never take risk; it means avoid losses you cannot recover from. One click per enemy: gambling, borrowing to bet bigger, scams, and overspending (the quiet one: small purchases and subscriptions that add up). These are the ways your NT$30,000 disappears.','巴菲特最有名的一句話。不是叫你完全不冒險，而是避免無法挽回的損失。每點一下出現一個敵人：賭博、借錢賭更大、詐騙、亂花錢（最安靜的一種：小額消費和訂閱累積起來）。這就是你的三萬元會消失的路。'),
+(el,k)=>{if(window._flood){window._flood=0;const fl=document.createElement('div');fl.style.cssText='position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:200;background:#ffd04a;opacity:1;transition:opacity .8s ease-out .1s;pointer-events:none';el.appendChild(fl);requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.opacity=0}));setTimeout(()=>fl.remove(),1100)}const L=[30000,22500,15000,7500,0],v=L[Math.min(k,3)],prev=el._v==null?30000:el._v;el._v=v;const bn=el.querySelector('#rb .bill b');if(el._t)cancelAnimationFrame(el._t);const t0=performance.now(),st=now=>{const q=Math.min(1,(now-t0)/700),e=1-Math.pow(1-q,3);bn.textContent='NT$'+Math.round(prev+(v-prev)*e).toLocaleString('en-US');if(q<1)el._t=requestAnimationFrame(st)};el._t=requestAnimationFrame(st);const f=v/30000,rb=el.querySelector('#rb');rb.style.transform='scale('+(0.45+0.55*f)+')';rb.style.opacity=v===0?0.45:1;const rp=el.querySelector('#rp');rp.style.transition='none';rp.style.opacity=0;rp.style.transform='translateY(0)';if(k>=1&&k<=4){rp.textContent='-NT$7,500';void rp.offsetWidth;rp.style.transition='opacity 1s,transform 1s';rp.style.opacity=1;rp.style.transform='translateY(-30px)';setTimeout(()=>{rp.style.opacity=0},1000)}});
+
+/* 4 maths of losing */
+add(1,'Lose half, win half',4,
+`<div class="kick">Rule 1 · Why losing hurts most</div><h2>Lose half. Then win half.</h2>
+<div class="abs" style="left:180px;bottom:200px;width:1000px;height:480px">
+<div class="col" style="left:0;height:460px;background:var(--gold)"></div><div class="val" style="left:0;bottom:476px">30,000</div><div class="lab" style="left:0">Your paycheck</div>
+<div class="col" id="cb" style="left:370px;height:0;background:var(--r1)"></div><div class="col" id="gh" style="left:370px;height:460px;background:rgba(255,207,63,.12);border:5px dashed var(--gold);border-bottom:0;opacity:0;transition:opacity .6s,height 1.1s"></div><div id="gl" class="abs" style="left:370px;width:250px;bottom:395px;text-align:center;font:900 44px Poppins;color:var(--gold);opacity:0;transition:opacity .6s .4s">+15,000?</div><div class="val" id="vb" style="left:370px;bottom:20px;opacity:0;color:var(--r1)" data-count="15000" data-at="1">0</div><div class="lab" style="left:370px">After &minus;50%</div>
+<div class="col" id="cc" style="left:740px;height:0;background:var(--r2)"></div><div class="val" id="vc" style="left:740px;bottom:20px;opacity:0;color:var(--r2)" data-count="22500" data-at="3">0</div><div class="lab" style="left:740px">Then +50%</div></div>
+<div class="abs" style="right:110px;top:250px;width:620px">
+<div class="st" data-s="2"><div class="kick" style="color:var(--soft)">From 15,000 back to 30,000 you need</div><div class="big" style="color:var(--r1);font-size:150px">+100%</div><div style="font:800 34px/1.3 Nunito;margin-top:12px">+15,000 on a base of only 15,000.<br>That is <b style="color:var(--gold)">double</b>.</div></div>
+<div class="st" data-s="3" style="margin-top:22px"><div class="pill" style="font-size:34px;padding:16px 30px">Only +50%? You get 22,500.</div></div>
+<div class="st" data-s="4" style="margin-top:34px"><div class="card" style="border-color:var(--r1)"><p style="color:#fff;font-weight:800">2008: the Dow fell <b style="color:var(--r1)">54%</b> in 17 months. It took <b style="color:var(--gold)">4 more years</b> to climb back.</p></div></div></div>`,
+N('Click 1: you lose half, NT$15,000 left. Click 2: ask the class first: how much do we need to get back to NT$30,000? The dashed bar shows the gap, NT$15,000, which is 100% of what is left. So +100%. Click 3: the tempting answer is +50%, but that only gives NT$22,500, still down NT$7,500. Click 4: the 2008 crisis we studied: the Dow fell 54% in 17 months and only returned to its 2007 peak in March 2013. Falling is fast; climbing back takes years.','第 1 下：賠一半，剩 15,000。第 2 下：先問同學：要回到 30,000 要漲多少？虛線是缺口 15,000，剛好是剩下 15,000 的 100%，所以要 +100%。第 3 下：直覺會說 +50%，但那只有 22,500，還差 7,500。第 4 下：我們上過的 2008 金融風暴，道瓊 17 個月跌 54%，到 2013 年 3 月才回到 2007 年高點。跌很快，爬回來要好幾年。'),
+(el,k)=>{el.querySelector('#cb').style.height=k>=1?'230px':'0';const vb=el.querySelector('#vb');vb.style.opacity=k>=1?1:0;vb.style.bottom=(k>=1?246:20)+'px';
+ el.querySelector('#gh').style.opacity=k>=2?1:0;el.querySelector('#gl').style.opacity=k>=2&&k<3?1:0;
+ el.querySelector('#cc').style.height=k>=3?'345px':'0';const vc=el.querySelector('#vc');vc.style.opacity=k>=3?1:0;vc.style.bottom=(k>=3?361:20)+'px'});
+
+/* 4b loss aversion */
+add(1,'Losing hurts more than winning feels good',4,
+`<div class="kick">Rule 1 · Why we hate losing</div><h2>Losing hurts <em>more</em> than winning feels good.</h2>
+<div class="abs" style="left:150px;bottom:270px;width:900px;height:460px">
+<div class="col" id="lj" style="left:40px;height:0;background:var(--r2)"></div><div class="val" id="ljv" style="left:40px;bottom:20px;opacity:0;color:var(--r2);font-size:54px">Joy</div><div class="lab" style="left:40px;font-weight:900;color:var(--r2);font-size:36px">Win NT$1,000</div>
+<div class="col" id="lp" style="left:430px;height:0;background:var(--r1)"></div><div class="val" id="lpv" style="left:430px;bottom:20px;opacity:0;color:var(--r1);font-size:54px">Pain</div><div class="lab" style="left:430px;font-weight:900;color:var(--r1);font-size:36px">Lose NT$1,000</div></div>
+<div class="abs" style="right:110px;top:290px;width:700px">
+<div class="st" data-s="3"><div class="big" style="color:var(--r1);font-size:190px">~2&times;</div><div style="font:800 38px/1.3 Nunito;margin-top:10px">Losing feels about <b style="color:var(--gold)">twice</b> as strong as winning the same amount.</div></div>
+<div class="st" data-s="4" style="margin-top:34px"><div class="card" style="border-color:var(--gold)"><p style="color:#fff;font-weight:800"><b style="color:var(--gold)">Loss aversion</b><br>Kahneman &amp; Tversky, 1979 (Prospect Theory). Kahneman won the 2002 Nobel Prize in Economics.</p></div></div></div>
+<div class="bridge st" data-s="4" style="transition-delay:.5s">So when people lose, they chase it back. That is gambling.</div>`,
+N('The theory behind the last page: loss aversion, from Kahneman and Tversky\'s Prospect Theory (1979). Click 1: winning NT$1,000 feels good. Click 2: losing NT$1,000 hurts about twice as much (research estimates are roughly 1.5 to 2.5 times). Click 3: that is the "2x". Click 4: the name and the Nobel Prize (Kahneman, 2002; Tversky had passed away). Why it matters: we hold on to losing investments, hoping to "get even", and gamble to win it back. That leads into the next page.','上一頁背後的理論：損失趨避，出自康納曼與特沃斯基 1979 年的展望理論。第 1 下：贏 1,000 元很開心。第 2 下：輸 1,000 元的痛苦大約是兩倍（研究估計約 1.5 到 2.5 倍）。第 3 下：就是這個 2 倍。第 4 下：理論名稱和諾貝爾獎（康納曼 2002 年得獎，特沃斯基已過世）。為什麼重要：我們捨不得賣掉賠錢的投資，想「翻本」，就更容易賭。接到下一頁：賭博。'),
+(el,k)=>{const j=el.querySelector('#lj'),jv=el.querySelector('#ljv'),pp=el.querySelector('#lp'),pv=el.querySelector('#lpv');
+ j.style.height=k>=1?'160px':'0';jv.style.opacity=k>=1?1:0;jv.style.bottom=(k>=1?176:20)+'px';
+ pp.style.height=k>=2?'320px':'0';pv.style.opacity=k>=2?1:0;pv.style.bottom=(k>=2?336:20)+'px'});
+
+/* 5 gamble */
+const mg=[1,2,4,8,16,32,64,128].map((v,i)=>'<div class="mg" style="--w:'+(v/128*100)+'%"><span>Loss '+(i+1)+'</span><i style="transition-delay:'+(i*.18)+'s;'+(i==7?'background:var(--r1)':'')+'"></i><b>'+v+'</b></div>').join('');
+const SIM=(()=>{let a=28;const r=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};const o=[];for(let i=0;i<100;i++){let m=10000,b=1e9;for(let k=1;k<=2000;k++){m+=r()<.5?900:-1000;if(m<=0){b=k;break}}o.push(b)}return o})();
+const SR=[0,100,500,2000];
+const dots=SIM.map(()=>'<i class="dt"></i>').join('');
+add(1,'Gambling: heads or tails?',4,
+`<div class="kick">Way 1 · Gamble</div><h2>Heads or tails? The casino <em>always</em> wins.</h2>
+<div class="abs" style="left:130px;top:370px;display:flex;gap:40px">
+<div class="btn" style="background:radial-gradient(circle at 35% 30%,#ffe27a,#f0b400);color:#4a3600;--g:rgba(255,207,63,.45);border:10px solid #c78f00;font-size:50px">HEADS</div>
+<div class="btn" style="background:radial-gradient(circle at 35% 30%,#f2f2fb,#a8a6c8);color:#2c2a48;--g:rgba(200,198,240,.4);border:10px solid #7f7da3;font-size:50px;animation-delay:.8s">TAILS</div></div>
+<div class="abs" style="left:150px;top:740px;font:900 40px Poppins;color:var(--soft)">Heads or tails? Pick one.</div>
+<div class="abs" style="left:950px;top:262px;width:860px;font:800 31px/1.3 Nunito;color:var(--soft)">Win a NT$1,000 bet: you get <b style="color:#fff">NT$1,900</b> back, not 2,000. 100 players, <b style="color:var(--gold)">NT$10,000</b> each, bet <b style="color:var(--gold)">NT$1,000</b> a flip until broke.</div>
+<div class="abs" id="dots" style="left:950px;top:405px;width:860px;display:grid;grid-template-columns:repeat(20,34px);gap:9px">${dots}</div>
+<div class="abs" style="left:950px;top:625px;width:860px;display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font:800 28px Nunito;color:var(--soft)">After</div><div style="font:900 64px/1 Poppins"><span id="rn">0</span> rounds</div></div><div style="text-align:right"><div style="font:800 28px Nunito;color:var(--soft)">Players broke</div><div style="font:900 96px/1 Poppins;color:var(--r1)"><span id="bk">0</span><span style="font-size:48px;color:var(--soft)"> / 100</span></div></div></div>
+<div class="abs st" data-s="4" style="left:950px;top:815px;width:860px"><div class="card" style="padding:16px 28px;border-color:var(--gold);background:rgba(255,207,63,.12)"><p style="color:#fff;font-weight:900;font-size:34px;line-height:1.25">The casino only needs <b style="color:var(--gold)">time</b>, not luck.<br>Want to win steadily? Be the casino.</p></div></div>`,
+N('A simple coin flip game (replacing the red and green buttons). Ask for hands: heads or tails? Then the point: the house pays 1.9 times, not 2, so every bet loses 5% on average, whichever side you pick. The dots are 100 players, each starting with NT$10,000 and betting NT$1,000 per round (a real simulation, each player plays until broke). Click 1: after 100 rounds, about 45 are already broke. Click 2: after 500 rounds, about 90 are broke. Click 3: after 2,000 rounds, nearly everyone is gone. Click 4: the house does not need luck, only time. A small edge plus enough rounds wipes everyone out. If you want to win steadily, be the house. Casinos and sports lotteries work this way.','簡單的丟硬幣遊戲（取代原本的紅綠按鈕），先請同學舉手：猜正面還是反面？重點：莊家只賠 1.9 倍不是 2 倍，所以不管選哪一面，每注平均賠 5%。這些點是 100 個玩家，每人本金 1 萬、每一回合下注 1,000、猜硬幣正反面（真的模擬，玩到破產為止）。第 1 下：100 回合後大約 45 人已經破產。第 2 下：500 回合後大約 90 人破產。第 3 下：2,000 回合後幾乎全軍覆沒。第 4 下：莊家不需要運氣，只需要時間；一點點優勢加上足夠多的回合，就能讓所有人輸光。想穩穩賺就當莊家。賭場、運動彩券都是這個道理。'),
+(el,k)=>{const R=SR[Math.min(k,3)];const d=el.querySelectorAll('.dt');let n=0;SIM.forEach((b,i)=>{const o=b<=R;if(o)n++;d[i].classList.toggle('out',o);d[i].style.transitionDelay=(i%20)*18+'ms'});el.querySelector('#rn').textContent=R.toLocaleString('en-US');el.querySelector('#bk').textContent=n});
+
+/* 6b leave the table */
+add(1,'Nobody leaves the table a winner',2,
+`<div class="abs" style="inset:0;display:grid;place-items:center;text-align:center"><div style="max-width:1560px">
+<div class="st" data-s="1" style="font:900 96px/1.15 Poppins;letter-spacing:-.03em">Most people don't leave the table<br>because they <span style="color:var(--r2)">won</span>.</div>
+<div class="st" data-s="2" style="font:900 120px/1.1 Poppins;letter-spacing:-.035em;margin-top:60px;color:var(--r1)">They leave because<br>they are broke.</div></div></div>`,
+N('A simple page, just say it slowly. Click 1: most people at a casino table do not stand up because they won and decided to stop. Click 2: they leave because they have nothing left. The house does not have to beat you in one night; it only has to wait. This is the coin flip simulation in one sentence.','這頁很單純，慢慢講就好。第 1 下：在賭場裡，大部分的人離開那張桌子，不是因為贏了然後決定收手。第 2 下：他們離開，是因為輸光了、沒有籌碼了。莊家不需要一個晚上就打敗你，只需要等。這就是上一頁硬幣模擬的一句話總結。'));
+
+/* 6c stock market casino */
+const SLOTS=['&#127826;','&#127819;','&#128276;','&#11088;','&#128142;','&#127808;'];
+const slotStrip=(n)=>{let a=[];for(let q=0;q<n;q++)a.push(SLOTS[(q*7+n)%6]);a.push('<span style="font:900 140px/170px Poppins;color:#e11d2e;text-shadow:0 4px 0 #ffd04a">7</span>');return a.map(x=>'<div style="height:170px;line-height:170px;font-size:118px;text-align:center">'+x+'</div>').join('')};
+add(1,'The financial market is a big casino',2,
+`<div class="abs" style="left:0;right:0;top:150px;text-align:center">
+<div class="st" data-s="1" style="font:900 88px/1.15 Poppins;letter-spacing:-.03em;white-space:nowrap">Alright, you said you don&rsquo;t <span style="color:var(--r2)">gamble</span>.</div>
+<div class="st" data-s="2" style="font:900 88px/1.15 Poppins;letter-spacing:-.03em;margin-top:34px;white-space:nowrap">But in fact, the whole financial market<br>is a <span style="color:var(--r1)">big casino</span>.</div></div>
+<div class="abs st pop" data-s="2" style="left:640px;top:610px;width:640px;height:350px">
+<div style="position:absolute;left:0;top:0;width:560px;height:350px;border-radius:38px;background:linear-gradient(180deg,#ff4d5e,#a3162a);border:8px solid #ffd04a;box-shadow:0 0 60px rgba(255,77,94,.45)">
+<div style="position:absolute;left:0;right:0;top:12px;text-align:center;font:900 34px Poppins;color:#ffd04a;letter-spacing:.2em">JACKPOT</div>
+<div style="position:absolute;left:30px;right:30px;top:70px;height:230px;border-radius:22px;background:#1a1530;box-shadow:inset 0 0 30px #000;display:flex;gap:14px;padding:30px 14px;box-sizing:border-box">
+${[0,1,2].map(r=>'<div style="flex:1;height:170px;overflow:hidden;border-radius:14px;background:#fff"><div class="strip" style="will-change:transform">'+slotStrip(11+r*2)+'</div></div>').join('')}</div></div>
+<div id="lv" style="position:absolute;left:574px;top:40px;width:56px;height:230px"><div id="ls" style="position:absolute;left:21px;bottom:10px;width:14px;height:150px;background:linear-gradient(90deg,#999,#eee,#999);border-radius:7px;transform-origin:bottom"></div><div id="lb" style="position:absolute;left:0;top:30px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8f9b,#d8182e);box-shadow:0 6px 14px rgba(0,0,0,.5)"></div></div></div>`,
+N('A short bridge page, in everyday language. Click 1: Alright, you said you do not gamble. Click 2: but in fact, the whole financial market is a big casino. The slot machine lever is pulled and the reels spin until they stop on triple 7. When people chase hot stocks and hype instead of owning good companies for the long run, they are gambling. Next page: every era has its hype.','一頁簡短、口語的轉場。第 1 下：好，你說你不賭博。第 2 下：但其實整個金融市場就是一個大賭場。拉霸機的拉桿被拉下，轉輪轉動後停在三個 7。當大家追熱門股、追炒作，而不是長期持有好公司，就是在賭。下一頁：每個時代都有它的炒作。'),
+(e2,k2,fwd)=>{const st=e2.querySelectorAll('.strip'),ls=e2.querySelector('#ls'),lb=e2.querySelector('#lb');const reset=()=>{st.forEach(x=>{x._a&&x._a.cancel();x.style.transform='translateY(0)'});ls._a&&ls._a.cancel();lb._a&&lb._a.cancel()};reset();
+if(k2>=2&&fwd){setTimeout(()=>{if(!e2.isConnected)return;ls._a=ls.animate([{transform:'scaleY(1)'},{transform:'scaleY(.25)',offset:.35},{transform:'scaleY(1)'}],{duration:900,easing:'ease-in-out'});lb._a=lb.animate([{transform:'translateY(0)'},{transform:'translateY(120px)',offset:.35},{transform:'translateY(0)'}],{duration:900,easing:'ease-in-out'});
+st.forEach((x,i)=>{const n=x.children.length-1;x._a=x.animate([{transform:'translateY(0)'},{transform:'translateY('+(-n*170)+'px)'}],{duration:1500+i*600,delay:350,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})})},700)}else if(k2>=2){st.forEach(x=>{x.style.transform='translateY('+(-(x.children.length-1)*170)+'px)'})}});
+
+/* 7 meme coins */
+add(1,'Every era has its hype',3,
+`<div class="kick">Way 1 · Gamble · Betting on hype</div><h2>Every era has its <em>hype</em>.</h2>
+<svg class="abs" viewBox="0 0 1100 560" style="left:110px;top:300px;width:1100px;height:560px;overflow:visible">
+<path d="M40 520H1060" stroke="#3a3760" stroke-width="3"/>
+<path id="up" pathLength="1" d="M40 500 C 300 495, 420 470, 520 400 S 680 120, 760 40" fill="none" stroke="#22d48a" stroke-width="10" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease"/>
+<path id="dn" pathLength="1" d="M760 40 C 800 60, 820 300, 860 430 S 960 515, 1060 518" fill="none" stroke="#ff4d5e" stroke-width="10" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease-in"/>
+<g class="st" data-s="1" style="font:900 30px Nunito" fill="#fff"><circle cx="160" cy="498" r="12" fill="#22d48a"/><text x="120" y="456">1. Something new</text><circle cx="470" cy="440" r="12" fill="#22d48a"/><text x="390" y="396">2. Boom</text><circle cx="680" cy="160" r="12" fill="#22d48a"/><text x="300" y="170">3. "This time is different"</text></g>
+<g class="st" data-s="2" style="font:900 30px Nunito" fill="#fff"><circle cx="800" cy="110" r="12" fill="#ff4d5e"/><text x="830" y="104">4. Early buyers sell</text><circle cx="870" cy="440" r="12" fill="#ff4d5e"/><text x="900" y="420">5. Panic</text></g></svg>
+<div class="abs" style="right:130px;top:280px;width:520px;display:flex;flex-direction:column;gap:22px">
+<div class="card st right" data-s="3" style="padding:22px 28px"><p style="color:var(--r1);font-weight:900">Dot-com bubble, 2000</p><p style="color:#fff">Add ".com" to the name and the price jumps. Nasdaq fell <b style="color:var(--r1)">78%</b>. It took <b style="color:var(--gold)">15 years</b> to recover.</p></div>
+<div class="card st right" data-s="3" style="padding:22px 28px;transition-delay:.15s"><p style="color:var(--r1);font-weight:900">US housing, 2006</p><p style="color:#fff">"House prices never fall." They fell about <b style="color:var(--r1)">27%</b>. It led to the 2008 crisis.</p></div>
+<div class="card st right" data-s="3" style="padding:22px 28px;transition-delay:.3s"><p style="color:var(--r1);font-weight:900">Blockchain, 2017</p><p style="color:#fff">Bitcoin: US$20,000 to US$3,200 in a year, <b style="color:var(--r1)">&minus;84%</b>.</p></div></div>
+<div class="bridge st" data-s="3" style="transition-delay:.6s">What if you borrow money to gamble?</div>`,
+N('The five stages of every bubble from our dot-com class. Click 1: the rise: something new, the boom, and "this time is different". Click 2: smart money sells, then panic. Click 3: three big hype cycles. Dot-com: Nasdaq peaked in March 2000 (about 5,050), fell about 78% to October 2002 (about 1,114) and only got back to its peak in 2015. US housing: the Case-Shiller national index fell roughly 27% from 2006 to 2012, and it was the root of the 2008 crisis we studied. Blockchain: Bitcoin went from about US$20,000 in December 2017 to about US$3,200 in December 2018. Different era, same pattern; each time people said "this time is different". Then the bridge question: what if you borrow money to gamble? First one more warning sign on the next page, then Way 2: borrowing.','網路泡沫那堂課的泡沫五階段。第 1 下：上漲，新東西、熱潮、「這次不一樣」。第 2 下：聰明錢出場、恐慌。第 3 下：三個大型炒作循環。網路泡沫：那斯達克 2000 年 3 月高點約 5,050，到 2002 年 10 月跌約 78%（約 1,114），2015 年才回到高點。美國房市：Case-Shiller 全美房價指數 2006 到 2012 年大約跌 27%，也是我們上過的 2008 金融風暴的起點。區塊鏈：比特幣 2017 年 12 月約 2 萬美元，一年後 2018 年 12 月約 3,200 美元。時代不同，劇本一樣，每次都有人說「這次不一樣」。最後一句轉場：如果借錢來賭呢？下一頁先看一個警訊，再進入 Way 2：借錢。'),
+(el,k,fwd)=>{el.querySelector('#up').style.strokeDashoffset=k>=1?0:1;el.querySelector('#dn').style.strokeDashoffset=k>=2?0:1;if(k===2&&fwd){el.classList.remove('flash');void el.offsetWidth;setTimeout(()=>el.classList.add('flash'),900)}});
+
+/* 7b everyone is buying */
+add(1,'When everyone is buying',2,
+`<div class="abs" style="inset:0;display:grid;place-items:center;text-align:center"><div style="max-width:1600px">
+<div class="st" data-s="1" style="font:900 84px/1.18 Poppins;letter-spacing:-.03em">When the auntie at the market<br>and the helper at home<br>are all buying stocks&hellip;</div>
+<div class="st" data-s="2" style="font:900 120px/1.1 Poppins;letter-spacing:-.035em;margin-top:56px;color:var(--r1)">it is a danger sign.</div></div></div>`,
+N('A simple page, say it slowly. Click 1: when the people who never followed the market, the auntie at the vegetable market or the family helper, are all talking about and buying stocks, it usually means almost everyone is already in. Click 2: who is left to buy? Prices need new buyers to keep rising. This is the "this time is different" stage on the hype curve. A famous story: before the 1929 crash, people say even a shoeshine boy was giving stock tips. It is a rule of thumb, not a timing tool.','簡單的一頁，慢慢講。第 1 下：當平常根本不看市場的人，像菜市場的阿姨、家裡幫忙的人，都在聊股票、買股票，通常代表幾乎所有人都已經進場了。第 2 下：還有誰可以買？價格要繼續漲，需要新的買家。這就是上一頁曲線「這次不一樣」的階段。有個有名的故事：1929 年崩盤前，連擦鞋童都在給人明牌。這是經驗法則，不是用來抓進出場的工具。'));
+
+/* 6 leverage */
+let tw='';for(let i=0;i<3;i++)tw+='<div class="blk" style="height:70px;--x:'+Math.round((rnd()-.5)*900)+'px;--r:'+Math.round((rnd()-.5)*200)+'deg;--d:'+(rnd()*.35).toFixed(2)+'s"></div>';tw+='<div class="blk mine" style="height:144px"></div>';
+add(1,'Borrow big, crash big',3,
+`<div class="kick">Way 2 · Borrowing</div><h2>Borrowed money makes <em>both</em> bigger.</h2>
+<div class="tower">${tw}</div>
+<div class="abs" style="left:550px;top:580px;font:900 44px/1.15 Poppins;color:var(--soft)">NT$45,000<br><span style="font:800 28px Nunito">borrowed from the broker</span></div>
+<div class="abs" style="left:550px;top:770px;font:900 44px/1.15 Poppins;color:var(--gold)"><span id="own">NT$30,000</span><br><span id="ownsub" style="font:800 28px Nunito">your own money</span></div>
+<div class="abs" style="left:130px;top:285px;width:880px;font:800 38px/1.3 Nunito;color:var(--soft)">Margin trading: you borrow to buy <b style="color:#fff">NT$75,000</b> of stock. That is <b style="color:var(--gold)">2.5&times;</b> your money.</div>
+<div class="abs" style="right:110px;top:285px;width:780px;display:flex;flex-direction:column;gap:22px">
+<div class="card st" data-s="1" style="border-color:var(--r2)"><h3 style="color:var(--r2)">Stock up 10%</h3><p>10% &times; 2.5 = <b style="color:var(--r2)">+25%</b> of your own money</p></div>
+<div class="card st" data-s="2" style="border-color:var(--r1)"><h3 style="color:var(--r1)">Stock down 10%</h3><p>10% &times; 2.5 = <b style="color:var(--r1)">&minus;25%</b> of your own money</p></div>
+<div class="card st" data-s="3" style="border-color:var(--r1);background:rgba(255,77,94,.16)"><h3 style="color:var(--r1)">Stock down 20%</h3><p>20% &times; 2.5 = <b style="color:var(--r1)">&minus;50%</b> of your own money. The broker sells to get its NT$45,000 back. You lose NT$15,000, half.</p></div></div>
+<div class="bridge st" data-s="3" style="transition-delay:.6s">You choose to borrow. Scammers choose you.</div>`,
+N('A realistic leverage example: margin trading (融資) in Taiwan. You have NT$30,000 and borrow about NT$45,000, so you buy NT$75,000 of stock, 2.5 times your money. Click 1: stock up 10% = +NT$7,500 = +25% on your own money. Click 2: stock down 10% = -25%. Leverage makes wins and losses bigger. Click 3: down 20%: the stock is worth NT$60,000. 20% x 2.5 = 50%: you lose NT$15,000, half your money, before interest and fees. Around this level the broker issues a margin call and sells to get its NT$45,000 back. You do not even get to wait for the price to recover. Day trading and crypto futures work the same way, with even higher leverage. Banks did it too: Lehman Brothers in 2008 was about 30 to 1. Numbers are simplified: the margin rules and the forced-sale level differ by stock and broker.','實際的槓桿例子：台灣的融資。你有 3 萬，再借約 4.5 萬，買 7.5 萬的股票，是你本金的 2.5 倍。第 1 下：股票漲 10% = 賺 7,500 = 本金 +25%。第 2 下：跌 10% = 本金 −25%。槓桿讓賺和賠都放大。第 3 下：跌 20%，股票剩 6 萬，20% × 2.5 = 50%，你賠 1.5 萬，一半本金（還沒算利息和手續費）。大約到這個程度，券商會追繳或強制賣出，先拿回借出的 4.5 萬，連等價格回來的機會都沒有。當沖、加密貨幣合約的原理一樣，槓桿甚至更高。銀行也這樣做：2008 年雷曼兄弟大約是 30 比 1。數字已簡化，實際融資成數和強制賣出的門檻依股票和券商而異。'),
+(el,k)=>{el.classList.toggle('up',k===1);el.classList.toggle('crash',k>=3);el.querySelector('#own').textContent=k>=3?'NT$15,000':'NT$30,000';el.querySelector('#ownsub').textContent=k>=3?'left of your own money':'your own money'});
+
+/* 8 Ponzi */
+const prow=(n,sz,s,c)=>'<div class="pr st pop" data-s="'+s+'">'+Array.from({length:n},()=>'<div class="dot" style="--sz:'+sz+'px;--c:'+c+';--x:'+Math.round((rnd()-.5)*700)+'px;--r:'+Math.round((rnd()-.5)*300)+'deg;--d:'+(rnd()*.5).toFixed(2)+'s"></div>').join('')+'</div>';
+add(1,'Charles Ponzi, 1920',4,
+`<div class="kick">Way 3 · Scams · Someone takes it</div><h2>Boston, 1920.<br>The man who gave<br>the scam its <em>name</em>.</h2>
+<div class="dek" style="max-width:780px">Charles Ponzi promised <b style="color:#fff">50% in 45 days</b>.</div>
+<div class="abs" style="left:130px;top:650px;width:780px;font:800 34px/1.35 Nunito">
+<div class="st" data-s="1">&#10148; Old investors are paid with <b style="color:var(--gold)">new investors' money</b>.</div>
+<div class="st" data-s="2" style="margin-top:18px">&#10148; Every month he needs <b style="color:var(--gold)">more new people</b>.</div>
+<div class="st" data-s="3" style="margin-top:18px">&#10148; Sooner or later, the new money runs out.</div></div>
+<div class="pyr" id="pyr">${prow(1,110,0,'var(--r1)')}${prow(2,90,1,'#d8d4f0')}${prow(4,70,1,'#d8d4f0')}${prow(8,50,2,'#d8d4f0')}${prow(16,34,3,'var(--gold)')}</div>
+<div class="abs st slam" data-s="4" style="right:200px;top:420px"><span class="stamp">AUGUST 1920: COLLAPSE</span></div>`,
+N('Charles Ponzi, Boston 1920. He promised 50% in 45 days, supposedly from postal coupons. Clicks 1 to 3: the pyramid grows; old investors are paid with new money, and each month he needs more people. Click 4: in August 1920 the new money stopped and it all fell. Every Ponzi must collapse.','1920 年波士頓的龐氏，承諾 45 天賺 50%，說是靠國際郵票券套利。第 1 到 3 下：金字塔越蓋越大，拿新人的錢付給舊人，每個月都需要更多人。第 4 下：1920 年 8 月新錢斷了，整個倒塌。龐氏騙局一定會垮。'),
+(el,k)=>{el.querySelector('#pyr').classList.toggle('fall',k>=4)});
+
+/* 8b video */
+add(1,'Madoff video',1,
+`<div class="kick">Way 3 · Scams · Madoff, 2008</div>
+<div class="abs" style="left:130px;top:200px;width:520px"><div style="font:900 76px/1.05 Poppins;letter-spacing:-.03em">Bernie<br>Madoff</div><div style="font:800 36px/1.3 Nunito;margin-top:26px;color:var(--soft)">The biggest Ponzi scheme in US history.</div>
+<div style="margin-top:36px;background:var(--r1);border-radius:26px;padding:20px 28px;font:900 36px/1.2 Poppins">Too smooth is too good to be true.</div></div>
+<div class="abs" style="left:700px;right:700px;top:135px;display:flex;justify-content:center"><iframe src="https://www.youtube.com/embed/iv4jDGk8xjA?rel=0&playsinline=1" title="Madoff" width="440" height="780" style="border:0;border-radius:28px;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<div class="abs" style="right:110px;top:150px;width:560px;display:flex;flex-direction:column;gap:12px">
+<div class="card" style="padding:14px 22px;border-color:var(--gold)"><p style="font-weight:900;color:var(--gold)">1 &middot; A famous insider</p><p style="color:#fff;font-weight:800">Former chairman of the NASDAQ stock market and an adviser to the SEC, the US market regulator.</p></div>
+<div class="card" style="padding:14px 22px"><p style="font-weight:900;color:var(--r1)">2 &middot; Smart, rich, famous victims</p><p style="color:#fff;font-weight:800">Nobel winner Elie Wiesel, Kevin Bacon, the Mets owner, a Spielberg foundation, big banks.</p></div>
+<div class="card" style="padding:14px 22px"><p style="font-weight:900;color:var(--r1)">3 &middot; The biggest in US history</p><p style="color:#fff;font-weight:800">About <b style="color:var(--gold)">US$17.5 billion</b> of real money lost (US$64.8 billion on paper).</p></div>
+<div class="card" style="padding:14px 22px"><p style="font-weight:900;color:var(--r1)">4 &middot; 150 years in prison</p><p style="color:#fff;font-weight:800">Sentenced in 2009.</p></div></div>
+<div class="abs" style="left:130px;width:560px;bottom:116px;font:800 24px/1.3 Nunito;color:var(--soft)">Video not loading?<br>youtube.com/shorts/iv4jDGk8xjA</div>`,
+N('Bernie Madoff, the biggest Ponzi scheme in US history. He was arrested on 11 December 2008, pleaded guilty in March 2009 and was sentenced to 150 years in prison in June 2009. He ran it for decades, promising steady returns in good years and bad. When the 2008 crisis hit, clients asked for about US$7 billion back and there was no money. Madoff was a former chairman of the NASDAQ stock market and served on SEC advisory committees, so he looked like part of the system, not an outsider. His victims included smart, rich and famous people: Nobel Peace Prize winner Elie Wiesel, the Steven Spielberg foundation, actor Kevin Bacon, Mets owner Fred Wilpon, and many banks, charities and universities. Account statements showed about US$64.8 billion, but the real money lost by investors was about US$17.5 billion, the biggest Ponzi scheme in US history. Madoff died in prison in 2021. Link to Rule 1 and our crisis lectures: returns that are too smooth are a red flag. Click play on the video. After clicking inside the video, click once on the empty background before using the arrow keys again. If the video does not load, open https://www.youtube.com/shorts/iv4jDGk8xjA in another tab.','Bernie Madoff，美國史上最大的龐氏騙局。他 2008 年 12 月 11 日被捕，2009 年 3 月認罪，2009 年 6 月被判 150 年徒刑。他騙了幾十年，承諾不論景氣好壞都有穩定報酬。2008 年金融風暴時，客戶要求贖回約 70 億美元，結果沒有錢。Madoff 曾任那斯達克（NASDAQ）股市主席，也擔任過美國證管會（SEC）的顧問委員會成員，看起來是體制內的人。受害者有聰明、有錢、有名的人：諾貝爾和平獎得主 Elie Wiesel、史蒂芬史匹柏的基金會、演員 Kevin Bacon、大都會隊老闆 Fred Wilpon，還有許多銀行、慈善機構和大學。帳面顯示約 648 億美元，投資人實際損失的本金約 175 億美元，是美國史上最大的龐氏騙局。Madoff 2021 年死在獄中。連到 Rule 1 和我們上過的金融風暴：報酬太平穩，就是警訊。請按影片播放；點過影片後，先點一下旁邊空白處，方向鍵才會回到簡報。如果載不進來，另開分頁：https://www.youtube.com/shorts/iv4jDGk8xjA。'));
+
+/* 9 Aofeng */
+add(1,'Aofeng: the same trick in Taiwan',3,
+`<div class="kick">Way 3 · Scams · 100 years later, in Taiwan</div><h2>Same trick. <em>Nicer words.</em></h2>
+<div class="abs" style="left:130px;top:340px;width:820px">
+<div style="font:900 96px/1.05 Poppins;color:var(--gold)">"Guaranteed<br>8% a year."</div>
+<div class="dek" style="margin-top:26px">The Aofeng (AYERS) funds were sold in Taiwan for years, friend to friend. Even rich and famous people, and a former diplomat, put money in.</div></div>
+<div class="abs" style="left:960px;top:250px;width:830px"><img src="aofeng-news.jpg" alt="News graphic about the Aofeng fraud" style="display:block;width:830px;height:467px;object-fit:cover;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.55)">
+<div style="font:700 21px Nunito;color:var(--soft);margin-top:8px">News graphic: 01新聞 (HK01)</div>
+<div style="display:flex;gap:40px;margin-top:14px">
+<div class="st" data-s="1" style="flex:1"><div class="num" style="font-size:84px" data-count="13000" data-at="1">0</div><div class="dek" style="margin-top:0;font-size:30px">investors</div></div>
+<div class="st" data-s="2" style="flex:1.2"><div class="num" style="font-size:84px;color:var(--r1)">US$<span data-count="3.25" data-dec="2" data-at="2">0</span>bn</div><div class="dek" style="margin-top:0;font-size:30px">about NT$100 billion</div></div></div>
+</div>
+<div class="abs st slam" data-s="3" style="left:140px;top:775px"><span class="stamp" style="font-size:42px">COLLAPSED &middot; MAY 2023</span></div>
+<div class="bridge st" data-s="3" style="transition-delay:.5s">8% sounds normal. "Guaranteed" is the red flag.</div>`,
+N('Our one Taiwan case, and Ponzi 100 years later. Aofeng promised a steady 8% a year, "guaranteed", sold friend to friend. The news graphic (HK01) says the family of former president Lee Teng-hui lost NT$5.5 billion, and the actor Sun Yu-peng was also caught: even famous and rich people were fooled. Clicks 1 and 2: Mirror Media reported about 13,000 investors and over US$3.25 billion (about NT$100 billion); other reports give different totals. Click 3: in May 2023 the company gave up its licence and the money was gone; the head of the Taiwan sales firm was sentenced in the first instance. 8% sounds reasonable; "guaranteed" is the red flag.','唯一一頁台灣案例，也是一百年後的龐氏。澳豐號稱「保證年報酬 8%」，靠朋友口耳相傳。圖片是香港 01 新聞的報導：李登輝家族被騙 5.5 億台幣，連藝人蘇有朋也中招，有錢有名的人也會受騙。第 1、2 下：鏡週刊報導約 1.3 萬名投資人、超過 32.5 億美元（約新台幣 1,000 億），各家數字不同。第 3 下：2023 年 5 月公司放棄執照，錢不見了；台灣銷售公司負責人一審判刑。8% 聽起來合理，「保證」才是警訊。'));
+
+/* 10 phone */
+const ntf=[['#e1306c','&#128200;','INSTAGRAM','Teacher Wang: join my free stock group!'],['#ff9f1c','&#127915;','SHOPPING','Concert tickets 50% off. Pay me directly.'],['#3a86ff','&#127974;','"YOUR BANK"','You were charged twice. Go to an ATM now.'],['#ff4d5e','&#128149;','DATING APP','Miss you&hellip; I found a great investment for us.']];
+const why=[['Fake investment teacher','He shows wins, then pulls you into a chat group. Everyone in it is on his team.'],['Fake shopping','Cheap, and "pay me directly". Then they disappear.'],['Fake customer service','A real bank never asks you to go to an ATM.'],['Romance scam','Weeks of sweet messages, then a sudden need for money.']];
+add(1,'Scams live in your phone',5,
+`<div class="kick">Way 3 · Scams · Today it lives in your phone</div><h2>Four tricks. <em>One phone.</em></h2>
+<div class="phone" style="left:130px;top:262px;height:730px;padding-top:62px;background:linear-gradient(160deg,#2a2550,#151327)"><div class="clock">10:24</div>
+${ntf.map((n,i)=>'<div class="ntf st pop" data-s="'+(i+1)+'"><div class="ic" style="background:'+n[0]+'">'+n[1]+'</div><div><b>'+n[2]+'</b><p>'+n[3]+'</p></div></div>').join('')}</div>
+<div class="abs" style="left:780px;right:130px;top:290px;display:flex;flex-direction:column;gap:20px">
+${why.map((w,i)=>'<div class="st right" data-s="'+(i+1)+'"><div style="font:900 42px Poppins"><span style="color:var(--r1)">'+(i+1)+'</span> '+w[0]+'</div><div style="font:800 29px/1.3 Nunito;color:var(--soft);margin-top:4px">'+w[1]+'</div></div>').join('')}</div>
+<div class="abs st pop" data-s="5" style="left:760px;right:130px;bottom:100px;background:var(--r1);border-radius:30px;padding:22px 34px;font:900 40px/1.2 Poppins">Romance scam gangs took about US$<span data-count="17" data-at="5">0</span> billion in 2025.</div>`,
+N('One notification per click: fake investment teacher, fake shopping, fake customer service, romance scam. Ask: has anyone received one of these? Click 5: from our crypto lecture, pig-butchering scam groups in Southeast Asia collected about US$17 billion in 2025 (Chainalysis), mostly in USDT.','每點一下跳出一則通知：假投資老師、假購物、假客服、感情詐騙。可以問同學有沒有收過。第 5 下：加密貨幣那堂課提過的殺豬盤，2025 年東南亞詐騙集團大約收走 170 億美元（Chainalysis），多半用 USDT 收款。'));
+
+/* 10b telegram scam photo */
+add(1,'A real scam group',1,
+`<img src="telegram-scam.jpg" alt="Screenshots of a fake investment-advisor Telegram group" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;z-index:9"><div class="st" data-s="1" style="position:absolute;left:0;right:0;bottom:0;z-index:10;background:rgba(14,13,26,.92);border-top:8px solid var(--r1);padding:26px 70px 30px;text-align:center"><div style="font:900 66px/1.1 Poppins;letter-spacing:-.02em">Same name. <span style="color:var(--r1)">Still fake.</span></div><div style="font:800 36px/1.3 Nunito;color:var(--soft);margin-top:6px">They used my name, my photo and my job title. This is not me.</div></div>`,
+N('Full-screen screenshots of a real investment scam on Telegram: a fan group with more than 1,000 members, a "famous analyst" who promises 10%+ profit and tells you to add his private account, a professional-looking group invite page, and a chat where the person asked "Are you really him?" and got evasive answers. Click 1: the point of this page. All of this uses my name, photo and job title without my permission. It is not me. Even a name you know, with a real photo, can be fake. Keep this case in mind: in a few pages we will name its four red flags.','一個真實的 Telegram 投資詐騙截圖（全螢幕）：一千多人的粉絲群、假冒的「名人分析師」承諾 10% 以上獲利並叫你加私人帳號、看起來很專業的邀請頁面，右邊是有人問「你是本人嗎？」結果對方閃躲。第 1 下：這頁的重點。這些全部盜用我的名字、照片和職稱，不是我本人。就算是你認識的名字、真的照片，也可能是假的。先記住這個案例，等一下介紹四個 H 警訊時再回頭看。'));
+
+/* 10c seminar protest photo */
+add(1,'Victims protest at the seminar',1,
+`<img src="protest-seminar.jpg" alt="Victims hold a protest banner at an investment seminar" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;z-index:9"><div class="st" data-s="1" style="position:absolute;left:0;right:0;bottom:0;z-index:10;background:rgba(14,13,26,.92);border-top:8px solid var(--r1);padding:26px 70px 30px;text-align:center"><div style="font:900 66px/1.1 Poppins;letter-spacing:-.02em">Same name again. <span style="color:var(--r1)">Still not me.</span></div><div style="font:800 36px/1.3 Nunito;color:var(--soft);margin-top:6px">Even a name you know can be used by someone else.</div></div>`,
+N('Full-screen photo: the scam does not stay online. It also runs real seminars in hotel rooms. Here victims stand up in a seminar and hold a banner about a platform that harmed 11 investors for about 4.8 million yuan. The seminar looks professional: a big screen, chart lessons, a full room. A full room is not proof. Click 1: the banner uses my name too, again without my permission. Same name, still not me. Lesson: before you trust anyone, verify who they are through an official channel, not through the group that sent you there.','全螢幕照片：詐騙不只在網路上，也會辦真的研討會。照片中受害者在研討會現場站起來拉布條，說這個平台坑害 11 位投資者、金額約 480 萬元。研討會看起來很專業：大螢幕、教看盤、坐滿人。人多不代表是真的。第 1 下：這個布條也是盜用我的名字，一樣沒有經過我同意。同樣的名字，還是不是我。重點：相信任何人之前，要透過官方管道確認身份，而不是靠拉你進群的那個群組。'));
+
+/* 10d Taiwan scam numbers */
+add(1,'Scams in Taiwan',4,
+`<div class="kick">Way 3 · Scams · Taiwan, 2025</div><h2>Scams in Taiwan: <em>the numbers.</em></h2>
+<div class="abs st pop" data-s="1" style="left:130px;top:330px;width:815px;height:270px"><div class="card" style="height:100%;box-sizing:border-box;border-color:var(--r1)"><div style="font:800 34px Nunito;color:var(--soft)">Total scam cases</div><div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap"><span class="num" style="font-size:80px;color:#fff;white-space:nowrap" data-count="162000" data-at="1">0</span></div><div style="font:900 44px Poppins;color:var(--r1);margin-top:4px">(~444 cases a day)</div></div></div>
+<div class="abs st pop" data-s="2" style="left:975px;top:330px;width:815px;height:270px"><div class="card" style="height:100%;box-sizing:border-box;border-color:var(--gold)"><div style="font:800 34px Nunito;color:var(--soft)">Total money lost</div><div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap"><span class="num" style="font-size:80px;color:var(--gold);white-space:nowrap">NT$89.3 billion</span></div><div style="font:900 44px Poppins;color:var(--r1);margin-top:4px">(~NT$245 million a day)</div></div></div>
+<div class="abs st right" data-s="3" style="left:130px;top:630px;width:815px;height:270px"><div class="card" style="height:100%;box-sizing:border-box;border-color:var(--r1)"><div style="font:900 30px Poppins;color:var(--r1);letter-spacing:.08em">NO. 1 BY CASES</div><h3 style="font-size:60px;margin-top:6px">Online shopping scams</h3><p>Dec 2025: <b style="color:#fff">4,140 cases</b>. Small amounts, many victims.</p></div></div>
+<div class="abs st right" data-s="4" style="left:975px;top:630px;width:815px;height:270px"><div class="card" style="height:100%;box-sizing:border-box;border-color:var(--gold)"><div style="font:900 30px Poppins;color:var(--gold);letter-spacing:.08em">NO. 2 · BUT THE BIGGEST LOSSES</div><h3 style="font-size:60px;margin-top:6px">Fake investment</h3><p>Dec 2025: <b style="color:#fff">1,280 cases</b>, but about <b style="color:#fff">NT$2.8 billion</b> lost.</p></div></div>
+<div class="abs" style="left:130px;top:960px;font:700 24px Nunito;color:var(--soft)">Source: Taiwan police 165 anti-fraud dashboard (NPA). Rankings: December 2025.</div>`,
+N('Taiwan numbers, 2025, from the police 165 anti-fraud dashboard. Click 1: about 162,000 cases, about 444 every day. Click 2: about NT$89.3 billion lost, about NT$245 million every day. Click 3: number 1 by cases is online shopping scams, 4,140 cases in December 2025, but each one is small, about NT$31 million in total that month. Click 4: number 2 is fake investment scams, 1,280 cases but about NT$2.8 billion lost in December, so it is the biggest by money. Note: the ranking is for December 2025, not the full year, because I could not confirm the full-year breakdown.','台灣 2025 年數字，來源是警政署 165 打詐儀錶板。第 1 下：全年約 16.2 萬件，平均每天約 444 件。第 2 下：損失約 893 億，平均每天約 2.45 億。第 3 下：件數第一名是網購詐騙，2025 年 12 月 4,140 件，但每件金額小，該月總共約 3,100 萬。第 4 下：第二名是假投資，1,280 件，但 12 月損失約 28 億，是金額最大的。注意：排名是 2025 年 12 月的數字，不是全年，因為全年分類我查不到確定的數字。'));
+
+/* 12 4H */
+const chat=['Only <b>3 places</b> left today! Join now &#9200;','My students made <b>30% a month</b>. Guaranteed &#128176;','Don\'t tell your family. They won\'t understand &#129323;','Send <b>NT$30,000</b> to this account to start &#127974;'];
+const hs=[['Hurry','They rush you so you can\'t think.'],['High returns','Real investments never promise this.'],['Hush','They cut you off from help.'],['Hand over','Your money leaves your hands.']];
+add(1,'Four red flags',5,
+`<div class="phone" style="left:130px;top:90px"><div class="who"><i>L</i><div><b>Teacher Lin &#128200;</b><small>VIP Stock Club · online</small></div></div>
+${chat.map((c,i)=>'<div class="bub st pop" data-s="'+(i+1)+'">'+c+'</div>').join('')}</div>
+<div class="abs" style="left:780px;top:100px"><div class="kick">How to stop them · 4 red flags</div></div>
+<div class="abs" style="left:780px;right:130px;top:180px;display:flex;flex-direction:column;gap:26px">
+${hs.map((h,i)=>'<div class="flg st right" data-s="'+(i+1)+'"><b>H</b><div>'+h[0]+'<small>'+h[1]+'</small></div></div>').join('')}</div>
+<div class="abs st slam" data-s="5" style="right:150px;bottom:110px"><span class="stamp" style="font-size:86px;background:var(--bg)">STOP.</span></div>`,
+N('The Taiwan police slogan 急、利、密、轉 as four H words. Each click: one chat message and the flag it shows. Hurry, High returns, Hush, Hand over. Click 5: if you see even one, stop and talk to someone you trust.','把「急、利、密、轉」變成四個 H。每點一下跳出一則訊息和它對應的紅旗。第 5 下：只要出現一個，就先停下來，找信任的人聊聊。'));
+
+/* 13 three questions + Belfort */
+add(1,'Ask three questions',4,
+`<div class="kick">How to stop them · Before you invest</div><h2>Ask <em>three</em> questions.</h2>
+<div class="abs" style="left:130px;right:130px;top:330px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px">
+${[['Does it add up?','If you can\'t explain how it makes money, walk away.'],['Where does my money go?','Can you check it is really used for what they say?'],['Why me?','If it is so good, why is a stranger offering it to you?']].map((q,i)=>'<div class="card st pop" data-s="'+(i+1)+'" style="border-color:var(--r1)"><div class="n">'+(i+1)+'</div><h3 style="margin-top:14px">'+q[0]+'</h3><p>'+q[1]+'</p></div>').join('')}</div>
+<div class="bridge st" data-s="4" style="color:var(--r1)">The last way to lose money needs no thief: you.</div>`,
+N('Three questions from my investment lecture, one per click: Does it add up? Where does my money go? Why me? Click 4: the last way to lose money needs no thief, it is you: overspending.','我的投資課裡的三個問題，每點一下一個：合不合理？我的錢去哪裡？為什麼是我？第 4 下：最後一種賠錢不需要小偷，就是你自己：亂花錢。'));
+
+/* 13b overspending */
+const BAL=[30000, 27600, 23100, 22300, 17300, 14300, 8300, -499];
+add(1,'Overspending: where did it go?',7,
+`<div class="kick">Way 4 · Overspending</div><h2>Where did my <em>NT$30,000</em> go?</h2>
+<div class="abs" style="left:130px;top:262px;font:900 30px Poppins;color:var(--soft);letter-spacing:.08em">LEFT IN THE BANK</div><div class="abs" id="obv" style="left:130px;top:300px;font:900 104px/1 Poppins;color:var(--gold)">NT$30,000</div><div class="abs" id="obp" style="left:134px;top:398px;font:900 44px Poppins;z-index:5;color:var(--r1);opacity:0"></div><div class="bill" id="ob" style="left:130px;top:450px;transform:rotate(-3deg);transition:clip-path .7s cubic-bezier(.5,0,.2,1)"><small>THE BANK OF YOU</small><b style="opacity:.0">.</b><i>1st</i><div style="position:absolute;left:54px;bottom:50px;font:900 40px Poppins">NT$30,000 salary</div></div>
+<div class="abs" id="obn" style="left:150px;top:880px;width:800px;font:900 40px/1.15 Poppins;color:var(--r1);opacity:0;transition:opacity .5s">NT$21,700 gone.<br><span style="font:800 32px Nunito;color:var(--soft)">No single thing felt big.</span></div>
+<div class="abs st pop" data-s="7" style="right:130px;top:300px;width:850px;height:640px;z-index:3;background:var(--bg);border:4px solid var(--gold);border-radius:30px;padding:26px 34px;box-sizing:border-box"><div style="font:900 40px Poppins;color:var(--gold);margin-bottom:14px">Wait... the bills!</div><div style="display:flex;flex-direction:column;gap:12px"><div class="sp" style="height:80px;border-color:rgba(255,207,63,.6)"><span>Rent</span><b style="color:var(--gold)">&minus;NT$6,500</b></div><div class="sp" style="height:80px;border-color:rgba(255,207,63,.6)"><span>Electricity</span><b style="color:var(--gold)">&minus;NT$900</b></div><div class="sp" style="height:80px;border-color:rgba(255,207,63,.6)"><span>Water</span><b style="color:var(--gold)">&minus;NT$300</b></div><div class="sp" style="height:80px;border-color:rgba(255,207,63,.6)"><span>Gas</span><b style="color:var(--gold)">&minus;NT$400</b></div><div class="sp" style="height:80px;border-color:rgba(255,207,63,.6)"><span>Phone</span><b style="color:var(--gold)">&minus;NT$699</b></div></div><div style="font:800 32px Nunito;color:var(--soft);margin-top:14px;text-align:right">Total bills: <b style="color:#fff">NT$8,799</b></div></div>
+<div class="abs" style="right:130px;top:300px;width:850px;display:flex;flex-direction:column;gap:14px"><div class="sp st right" data-s="1"><span>&#129483; Bubble tea, every day</span><b>&minus;NT$2,400</b></div><div class="sp st right" data-s="2"><span>&#128757; Uber Eats delivery</span><b>&minus;NT$4,500</b></div><div class="sp st right" data-s="3"><span>&#128241; Subscriptions you never use</span><b>&minus;NT$800</b></div><div class="sp st right" data-s="4"><span>&#129528; Cute anime toys</span><b>&minus;NT$5,000</b></div><div class="sp st right" data-s="5"><span>&#127918; Buying game items</span><b>&minus;NT$3,000</b></div><div class="sp st right" data-s="6"><span>&#128717; Fast-fashion online shopping</span><b>&minus;NT$6,000</b></div></div>`,
+N('Follow the same banknote. Your NT$30,000 salary. Each click is one normal, small spending habit in a month: bubble tea NT$80 a day = 2,400; Uber Eats delivery NT$150 a day = 4,500; apps you subscribe to but never use 800; cute anime merch 5,000; game top-ups 3,000; fast-fashion online shopping 6,000. Total NT$21,700, and we have not even paid rent. No single item feels big. That is why overspending is the quietest way to lose money. Ask students: which row is yours? Pause at click 6 and joke: at least I still have NT$8,300 in the bank! Click 7: but wait, rent 6,500, electricity 900, water 300, gas 400, phone 699 = 8,799. You are at minus NT$499 and it is only the 20th.','跟著同一張鈔票走。你的三萬元薪水。每點一下是一個平常的小花費：珍珠奶茶每天 80 元 = 2,400；Uber Eats 外送每天 150 元 = 4,500；訂閱了卻從來不用的 app 800；看到可愛就買的動漫周邊 5,000；遊戲課金 3,000；網購快時尚衣服 6,000。合計 21,700 元，而且還沒付房租。每一項都不覺得大，所以超支是最安靜的賠錢方式。可以問同學：哪一行是你的？停在第 6 下開玩笑：好險銀行還有 8,300 元！第 7 下：但是你忘了房租 6,500、電費 900、水費 300、瓦斯 400、電話 699，共 8,799，變成負 499 元，而且才 20 號。'),
+(el,k,fwd)=>{const kk=Math.min(k,7),v=BAL[kk],prev=el._v==null?30000:el._v;el._v=v;const ov=el.querySelector('#obv'),fmt=x=>(x<0?'-':'')+'NT$'+Math.abs(Math.round(x)).toLocaleString('en-US');if(el._t)cancelAnimationFrame(el._t);const t0=performance.now();const step=now=>{const q=Math.min(1,(now-t0)/700),e=1-Math.pow(1-q,3),x=prev+(v-prev)*e;ov.textContent=fmt(x);if(q<1)el._t=requestAnimationFrame(step)};el._t=requestAnimationFrame(step);ov.style.color=v<0?'#ff4d5e':(v<10000?'#ff9f43':'');const frac=Math.max(0,v)/30000,cut=Math.round((1-frac)*100);el.querySelector('#ob').style.clipPath='inset(0 '+cut+'% 0 0 round 34px)';el.querySelector('#ob').style.opacity=v<0?0:1;const pp=el.querySelector('#obp'),d=BAL[Math.max(0,kk-1)]-v;pp.style.transition='none';pp.style.opacity=0;pp.style.transform='translateY(0)';if(kk>=1&&kk<=6){pp.textContent='-NT$'+d.toLocaleString('en-US');void pp.offsetWidth;pp.style.transition='opacity .9s, transform .9s';pp.style.opacity=1;pp.style.transform='translateY(-26px)';setTimeout(()=>{pp.style.opacity=0},900)}el.querySelector('#obn').innerHTML=k>=7?'Below zero by the 20th.<br><span style="font:800 32px Nunito;color:var(--soft)">NT$21,700 + NT$8,799 bills = NT$30,499.</span>':'NT$21,700 gone.<br><span style="font:800 32px Nunito;color:var(--soft)">No single thing felt big.</span>';el.querySelector('#obn').style.opacity=k>=6?1:0});
+
+/* 13c overspending tips */
+add(1,'Three ways to stop overspending',5,
+`<div class="kick">Way 4 · Overspending · How to stop it</div><h2>Want <em>less.</em> Keep more.</h2>
+<div class="abs" style="left:130px;right:130px;top:310px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px">
+${[['&#128241;','Ads &ne; needs','The algorithm makes you feel you need it.'],['&#128722;','Wait 1 week','Add to cart. Come back later.'],['&#128683;','Shop less','No scrolling. No mall.']].map((q,i)=>'<div class="card st pop" data-s="'+(i+1)+'" style="border-color:var(--r1);text-align:center;height:470px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:190px;line-height:1">'+q[0]+'</div><h3 style="font-size:60px;margin-top:22px">'+q[1]+'</h3><p style="font-size:34px;margin-top:10px">'+q[2]+'</p></div>').join('')}</div>
+<div class="abs st pop" data-s="4" style="left:130px;right:130px;top:820px;height:96px;border:4px solid var(--r2);border-radius:48px;background:rgba(40,210,130,.12);display:flex;align-items:center;justify-content:center;gap:24px;font:900 48px Poppins;color:#fff"><span style="font-size:60px">&#127757;</span>Less stuff = <span style="color:var(--r2)">less waste.</span></div>
+<div class="bridge st" data-s="5" style="color:var(--r1)">That was the last way to lose money. Let us sum up Rule 1.</div>`,
+N('Three simple habits. Click 1: many things you think you need are just ads. The algorithm learns what you look at and keeps showing it, so you feel you really need it. It is marketing, not a need. Click 2: delay the purchase. Put the item in your online shopping cart, come back next week, and you may not need it. Click 3: browse less. Every time you walk around the mall or scroll a shopping app you spend more. Click 4, climate link (connect to our Climate Fresk lesson): people do not need so many wants. Buying clothes you hardly wear and food you never eat is also a waste of the resources and emissions used to make, ship and throw them away. Spending less is good for your wallet and for the planet. Bridge: once you stop losing money, the next question is where to put it.','三個簡單習慣。第 1 下：很多你以為需要的東西，其實只是廣告。演算法會記住你看過什麼，一直推給你，讓你覺得自己非常需要，其實那只是行銷，不是需求。第 2 下：延遲消費，把東西放進電商購物車，下個禮拜再來看，你可能就不需要了。第 3 下：少逛街，逛街和滑購物 app 都會讓你多花錢。第 4 下，氣候連結（接回之前的 Climate Fresk 課）：人不需要這麼多慾望，買了很少穿的衣服、買了不吃的食物，都是浪費，連同製造、運送、丟棄所耗費的資源和碳排放一起浪費。少花錢對荷包好，對地球也好。橋接：不再亂花錢之後，下一個問題是錢要放在哪裡。'));
+
+/* 13d rule 1 summary */
+add(1,'Rule 1 summary',5,
+`<div class="kick">Rule 1 · Summary</div><h2>Don&rsquo;t <em>lose</em> money.</h2>
+<div class="abs" style="left:130px;right:130px;top:290px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+${[['&#127922;','Gambling','Odds are against you.'],['&#128184;','Borrowing','Debt makes small losses huge.'],['&#129399;','Scams','Too good to be true? It is.'],['&#128717;&#65039;','Overspending','Small spending adds up.']].map((q,i)=>'<div class="card st pop" data-s="'+(i+1)+'" style="border-color:var(--r1);height:210px;box-sizing:border-box;display:flex;align-items:center;gap:34px;padding:0 44px"><div style="font-size:110px;line-height:1">'+q[0]+'</div><div><div style="font:900 30px Poppins;color:var(--r1)">WAY '+(i+1)+'</div><h3 style="font-size:54px;margin:2px 0 0">'+q[1]+'</h3><p style="font-size:32px;margin-top:6px">'+q[2]+'</p></div></div>').join('')}</div>
+<div class="abs st pop" data-s="5" style="left:130px;right:130px;top:800px;height:130px;border:4px solid var(--r2);border-radius:65px;background:rgba(40,210,130,.14);display:flex;align-items:center;justify-content:center;gap:26px;font:900 46px Poppins;color:#fff">Money kept. Now: how to put it <span style="color:var(--r2)">in the right place?</span><span style="font-size:60px;color:var(--r2)">&rarr;</span></div>`,
+N('Chapter 1 in one page: do not lose money. Click 1: gambling, the odds are against you (the heads and tails game). Click 2: borrowing, debt turns small losses into huge ones (margin, 2.5 times). Click 3: scams, if it sounds too good to be true, it is. Click 4: overspending, small leaks sink big ships. Click 5: bridge. If you keep your money safe, the next question is how to put it in the right place. That is Rule 2.','第一章用一頁總結：不要賠錢。第 1 下：賭博，勝算對你不利（正反面遊戲）。第 2 下：借錢，負債會把小虧損放大成巨大虧損（融資、2.5 倍）。第 3 下：詐騙，聽起來好得不像真的，就是假的。第 4 下：亂花錢，小漏洞會讓大船沉沒。第 5 下：橋接，錢保住之後，下一個問題是如何把錢放在對的地方，這就是第二個建議。'));
+
+/* 14 rule 2 opener */
+const chips=[['Cash',1,900,250],['Savings & deposits',1,1300,190],['Bonds',1,1620,400],['Stocks',1,1640,640],['Funds & ETFs',1,1290,880],['Real estate',0,1000,880],['Forex & futures',0,800,740],['Insurance',0,760,500],['Crypto',0,1650,860]];
+add(2,'Rule 2: Put money in the right place',1,
+`<div style="position:relative;z-index:2;width:640px"><div class="kick" style="color:#fff;opacity:.8">Rule 2</div><h1 style="font-size:120px">Put money in the right place.</h1>
+<div style="font:800 38px/1.35 Nunito;margin-top:30px">The right place, the right time, for a long time.</div></div>
+${BILL(950,360,.62,-4,'floaty')}
+${chips.map((c,i)=>'<div class="chip st pop'+(c[1]?' solid':'')+'" data-s="1" style="left:'+c[2]+'px;top:'+c[3]+'px;transition-delay:'+(i*.08)+'s">'+c[0]+'</div>').join('')}
+<div class="abs st" data-s="1" style="left:130px;bottom:110px;font:800 30px Nunito">White = where most beginners should start.</div>`,
+N('Rule 2. Your NT$30,000 needs a home. Click 1: the money map from our Wall Street class. Each place has its own risk and return. The white ones are where most beginners start.','第二個建議。你的三萬元需要一個家。第 1 下：華爾街那堂課的金融商品地圖，每個地方風險和報酬都不同。白色的是新手比較適合開始的地方。'));
+
+/* 14z viral tweet, full screen */
+add(2,'A viral Apple claim',1,
+`<img src="tweet-apple.jpg" alt="Tweet: 17,000 dollars to 367 million dollars with Apple shares" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;z-index:9">`,
+N('Full-screen hook. A viral post says: buy Apple shares worth every new iPhone on event day since 2007, and 17,000 dollars becomes 367 million dollars. Let students react first. Then say: the number is wrong. The next page shows what really happens.','滿版開場：網路上很紅的貼文說，2007 年起每次蘋果發表會都買等值一支新 iPhone 的蘋果股票，1.7 萬美元會變 3.67 億美元。先讓同學反應，然後說：這個數字是錯的。下一頁看真實的結果。'));
+
+/* 14a Apple: phone vs stock */
+add(2,'Buy the stock, not the phone',4,
+`<div class="kick">Rule 2 · The right place · June 2007</div><h2>Same <em>US$499</em>. Two choices.</h2>
+<div class="abs st left" data-s="1" style="left:130px;top:330px;width:800px"><div class="card" style="border-color:var(--r1);height:410px;text-align:center"><div style="font-size:110px">&#128241;</div><div style="font:900 44px Poppins;color:#fff">Buy the iPhone</div><div style="font:800 32px Nunito;color:var(--soft);margin-top:10px">First iPhone, from US$499</div><div style="font:900 50px Poppins;color:var(--r1);margin-top:26px">Old phone in a drawer</div></div></div>
+<div class="abs st right" data-s="2" style="left:990px;top:330px;width:800px"><div class="card" style="border-color:var(--r2);height:410px;text-align:center"><div style="font-size:110px">&#128200;</div><div style="font:900 44px Poppins;color:#fff">Buy Apple stock</div><div style="font:800 32px Nunito;color:var(--soft);margin-top:10px">US$499 of AAPL, 29 June 2007</div><div style="font:900 56px Poppins;color:var(--r2);margin-top:20px">&asymp; US$<span data-count="40000" data-at="2" data-dec="0">40,000</span></div></div></div>
+<div class="abs st pop" data-s="3" style="left:0;right:0;top:765px;text-align:center;font:900 70px Poppins;color:var(--gold)">&times;80 in 19 years</div>
+<div class="abs st" data-s="4" style="left:0;right:0;top:860px;text-align:center;font:900 42px Poppins;color:#fff">Don&rsquo;t just buy the product. <span style="color:var(--r2)">Own the company.</span></div>
+<div class="src">AAPL closed about US$122 on 29 Jun 2007 (about US$4.36 after the 2014 7-for-1 and 2020 4-for-1 splits) and US$352.27 on 9 Dec 2026. Price only, no dividends. Past returns do not guarantee future returns.</div>`,
+N('A fun example. In June 2007 the first iPhone cost from 499 US dollars. Click 1: if you buy it, in a few years it is an old phone in a drawer. Click 2: if you put the same 499 dollars into Apple stock on launch day, about 122 dollars a share then, which is about 4.36 after two stock splits, you own about 114 split-adjusted shares. At 352.27 on 9 December 2026 that is about 40,000 dollars. Click 3: about 80 times. Click 4: do not just buy the product, own the company. Note: a viral tweet claims 17,000 dollars became 367 million dollars. That is impossible: even a one-time purchase on the very first day only gives about 80 times, so the real number is under 1.4 million. Do not trust viral numbers.','一個有趣的例子。2007 年 6 月第一代 iPhone 從 499 美元起跳。第 1 下：買手機，幾年後就是抽屜裡的舊手機。第 2 下：同樣 499 美元買蘋果股票，當天股價約 122 美元（兩次分割後約 4.36），2026/12/9 收盤 352.27，約變成 4 萬美元。第 3 下：約 80 倍。第 4 下：不要只買產品，要擁有公司。補充：網路推文說 1.7 萬美元變 3.67 億美元，不可能；就算第一天一次買，也只有約 80 倍，真實上限不到 140 萬美元。不要相信病毒式數字。'));
+
+/* 14b Apple price history */
+const IP=['1st iPhone','iPhone 3GS','iPhone 4S','iPhone 5s','iPhone 6s','iPhone X','iPhone 11','iPhone 13','iPhone 15',''];
+const ap=[['2007',5.95],['2009',6.33],['2011',12.17],['2013',17.44],['2015',23.78],['2017',39.72],['2019',71.0],['2021',174.29],['2023',191.13],['Dec 2026',352.27]];
+add(2,'Apple stock, year by year',4,
+`<div class="kick">Rule 2 · Apple (AAPL) · Year-end price in US$</div><h2>Apple stock: <em>one phone at a time</em></h2>
+<div class="abs" style="left:130px;bottom:300px;width:1660px;height:460px">
+${ap.map((r,i)=>{const h=Math.max(8,Math.round(r[1]/352.27*400)),L=i*166,st=i<4?1:(i<9?2:3);return '<div class="st bar" data-s="'+st+'"><div class="vb" style="left:'+(L+16)+'px;width:130px;--h:'+h+'px;'+(i==9?'background:var(--gold)':'')+'"></div><div class="vv" style="left:'+L+'px;bottom:'+(h+14)+'px;width:166px;font-size:38px;'+(i==9?'color:var(--gold)':'')+'">'+(r[1]<10?r[1].toFixed(1):Math.round(r[1]))+'</div><div class="vl" style="left:'+L+'px;top:100%;margin-top:30px;width:166px;font-size:26px">'+r[0]+(IP[i]?'<div style="font-size:23px;font-weight:800;color:#ffd04a;margin-top:6px;line-height:1.15">'+IP[i]+'</div>':'')+'</div></div>'}).join('')}
+</div>
+<div class="abs st" data-s="1" style="left:150px;top:300px;font:900 34px Poppins;color:var(--r1)">&#128241; 2007: first iPhone</div>
+<div class="abs st" data-s="3" style="left:150px;top:250px;width:760px"><div class="card" style="border-color:var(--gold)"><div style="font:900 44px/1.2 Poppins;color:#fff">US$4 &rarr; US$352</div><div style="font:800 28px Nunito;color:var(--soft);margin-top:6px">Launch day 2007 to Dec 2026, about <b style="color:var(--gold)">&times;80</b></div></div></div>
+<div class="abs st" data-s="4" style="left:0;right:0;top:870px;text-align:center;font:900 40px Poppins;color:var(--r2)">One right place. Now: a famous promise.</div>
+<div class="src" style="font-size:20px">iPhone = model launched that year. Year-end closes adjusted for splits and dividends (Macrotrends); Dec 2026 = close on 9 Dec 2026 (StockAnalysis). The &times;80 uses price only. Past returns do not guarantee future returns.</div>`,
+N('Apple stock year by year, split-adjusted, in US dollars. Click 1: 2007 to 2013. The first iPhone came out in 2007 and the stock was only a few dollars, almost invisible. Click 2: 2015 to 2023, the bars climb as the iPhone becomes part of everyday life. Click 3: 9 December 2026, 352 dollars. From about 4 on launch day to 352, about 80 times. Click 4: bridge to the next page. Apple is one right place. Now a famous promise about returns. Under each bar is the iPhone model launched that year (2007 first iPhone, 2009 3GS, 2011 4S, 2013 5s, 2015 6s, 2017 X, 2019 11, 2021 13, 2023 15). Note: the yearly bars come from Macrotrends adjusted for splits and dividends, so they are slightly lower than the plain price. The last bar is the plain closing price. Apple also fell about 57 percent in 2008, so it was not a smooth ride.','蘋果股價逐年（已調整分割），單位美元。第 1 下：2007 到 2013，第一代 iPhone 出來時股價只有幾塊美元，幾乎看不見。第 2 下：2015 到 2023，iPhone 融入日常，長條一路長高。第 3 下：2026/12/9 收盤 352 美元，從發表日約 4 美元到 352，約 80 倍。第 4 下：接下一頁，蘋果是一個對的地方，接著看一句關於報酬率的名言。補充：每年的長條來自 Macrotrends（已調整分割與股息），比純股價略低，最後一根是純收盤價。蘋果 2008 年也跌了約 57%，並不是一路順風。'));
+
+/* 15c Li Ka-shing quote */
+add(2,'A famous promise',4,
+`<div class="kick">Rule 2 · A famous promise · Is it true?</div>
+<img src="li-portrait.jpg" alt="Li Ka-shing" style="position:absolute;left:130px;top:190px;width:520px;height:690px;object-fit:cover;border-radius:32px;border:5px solid var(--gold);box-shadow:0 30px 90px rgba(255,190,40,.25)">
+<div class="abs" style="left:130px;top:892px;font:900 34px Poppins;color:var(--gold)">Li Ka-shing</div>
+<div class="abs st left" data-s="1" style="left:760px;right:130px;top:230px"><div style="font:900 62px/1.35 'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#fff">&ldquo;若每年有<span style="color:var(--gold)">20%</span>的複息回報，只要每年存<span style="color:var(--gold)">1.4萬</span>，40年後便會成為<span style="color:var(--gold)">億萬富翁</span>（1億281萬）。&rdquo;</div></div>
+<div class="abs st" data-s="2" style="left:760px;right:130px;top:640px"><div style="font:900 54px/1.25 Poppins;color:#fff">Save <span style="color:var(--gold)">14,000</span> a year. Earn <span style="color:var(--gold)">20%</span> a year. After <span style="color:var(--gold)">40 years</span>: over <span style="color:var(--gold)">100 million</span>.</div></div>
+<div class="abs st" data-s="3" style="left:760px;right:130px;top:810px;font:800 26px/1.35 Nunito;color:var(--soft)">Widely quoted as Li Ka-shing's words since 2003 (Epoch Times, Sohu, HKET). We found no original speech or interview.</div>
+<div class="abs st" data-s="4" style="left:760px;right:130px;top:900px;font:900 40px Poppins;color:var(--r2)">Did anyone really do it? Yes: Li Ka-shing.</div>`,
+N('This is the famous line attributed to Li Ka-shing. Click 1: the wording as it is usually quoted in Chinese: if you earn 20% compound return every year and save 14,000 a year, after 40 years you become a hundred-millionaire (102.81 million). Click 2: the English version. Click 3: honest note: this exact wording is repeated in many articles since 2003 (Epoch Times 2003, Sohu 2015, Hong Kong Economic Times 2019), usually as he often said, but none gives a dated speech or interview, so treat it as the popular version of his words. The currency is not stated in the articles. Click 4: bridge. Did anyone really get 20% for decades? Li Ka-shing himself came close, and the next page shows how.','這是流傳的李嘉誠名言。第 1 下：中文常見的原話寫法：若每年有 20% 的複利回報，只要每年存 1.4 萬，40 年後就會成為億萬富翁（1 億 281 萬）。第 2 下：英文版。第 3 下：誠實的說明：這句話從 2003 年起被許多文章引用（大紀元 2003、搜狐 2015、香港經濟日報 2019），多半寫成「他常打的比方」，但沒有任何一篇註明哪一場演講或訪談、哪一天，所以請當作廣為流傳的版本。文章也沒有註明貨幣。第 4 下：橋接。真的有人幾十年做到 20% 嗎？李嘉誠自己就接近，下一頁說明他怎麼做到。'));
+
+/* 15b diversify: Cheung Kong */
+const ck=[['&#127970;','Property','Recovery','#4dd2ff'],['&#128674;','Ports','Expansion','#22d38e'],['&#128738;','Oil &amp; energy','Boom','#ffcf3f'],['&#128241;','Telecom','Slowdown','#ff9f43'],['&#9889;','Power utilities','Recession','#ff4d5e']];
+add(2,'Spread the risk: Cheung Kong',6,
+`<div class="kick">Rule 2 · How he did it · Spread the risk</div><h2>Not one basket. <em>Five.</em></h2>
+<div class="abs" style="left:130px;top:310px;width:820px;display:flex;flex-direction:column;gap:14px">
+${ck.map((c,i)=>'<div class="st right" data-s="'+(i+1)+'" style="display:flex;align-items:center;gap:26px;height:98px;padding:0 34px;border-radius:26px;background:var(--bg2);border:3px solid rgba(34,211,142,.55);font:900 44px Poppins;color:#fff"><span style="font-size:58px">'+c[0]+'</span><span style="flex:1">'+c[1]+'</span><span style="font:900 30px Poppins;color:#0e0d1a;background:'+c[3]+';padding:8px 22px;border-radius:40px">'+c[2]+'</span></div>').join('')}</div>
+<div class="abs st pop" data-s="6" style="left:1010px;top:310px;width:780px;height:520px"><div class="card" style="height:100%;box-sizing:border-box;border-color:var(--gold);display:flex;flex-direction:column;justify-content:center"><div style="font:800 34px Nunito;color:var(--soft)">Li Ka-shing's Cheung Kong<br>1972 to 2017</div><div style="font:900 130px/1 Poppins;color:var(--gold);margin-top:16px">&times;5,000</div><div style="font:900 56px Poppins;color:var(--r2);margin-top:10px">about 20% a year</div><div style="font:800 28px Nunito;color:var(--soft);margin-top:10px">Dividends reinvested</div></div></div>
+<div class="bridge st" data-s="6" style="color:var(--r2);transition-delay:.5s">Li did it by spreading risk. But 20% is very hard for most of us.</div>
+<div class="src" style="bottom:150px;font-size:20px;left:1010px;right:130px">Cheung Kong management, Mar 2018 (HK Economic Times, on.cc). Annual rate: our calculation over 45 years. With cash dividends only: &times;1,500, about 17.7% a year.</div>`,
+N('Spread the risk with the Cheung Kong example. Li Ka-shing\'s group owned very different businesses: property, ports, telecom (the 3 mobile brand), power and infrastructure, and oil and energy. Clicks 1 to 5: one business each, with the part of the economic cycle where it tends to do best (a simplified teaching model, not Cheung Kong\'s own words): property in recovery when interest rates are low; ports in expansion when trade grows; oil and energy in the boom when demand and prices are high; telecom in the slowdown because people keep paying for their phones; power and infrastructure in recession because the income is steady. So in every phase at least one business is making money, even while another is losing. Click 6: Cheung Kong said that if you bought one share at HK$3 when it listed in 1972 and kept all dividends reinvested, you would have about 5,000 times your money by 2018. Over 45 years that is about 20% a year (5,000 to the power of 1 over 45 is about 1.208). If you took the dividends as cash, it is about 1,500 times, about 17.7% a year. This is a long-run example, not a promise: past returns do not guarantee future returns, and most of us cannot buy 45 years of one great company. The idea for students: do not put everything in one thing.','用長江實業講分散風險。李嘉誠的集團有非常不同的事業：地產、港口、電信（3 號）、電力與基建、石油能源。第 1 到 5 下：每下出現一個事業，並標出它通常表現最好的景氣階段（簡化的教學模型，不是長實自己的說法）：地產在復甦期，利率低；港口在擴張期，貿易成長；石油能源在繁榮期，需求和價格高；電信在趨緩期，大家照樣付手機費；電力基建在衰退期，收入穩定。所以每個階段至少有一項事業在賺錢，即使另一項在賠錢。第 6 下：長實管理層說，如果 1972 年上市時用每股 3 港元買一股，所有股息都再投資，到 2018 年約是 5,000 倍。45 年算下來約每年 20%（5,000 開 45 次方約 1.208）。如果股息拿現金不再投資，約 1,500 倍，每年約 17.7%。這是長期的例子，不是保證：過去的表現不代表未來，而且我們很難抱一家偉大公司 45 年。給同學的觀念：不要把所有錢放在同一件事上。'));
+
+/* 15 fair return */
+const fr=[['Cash under bed','-2%',-2,1,'#ff4d5e'],['Bank deposit','1.7%',1.7,1],['Taipei rent','~2%',2,1],['US 10-yr bond','5.0%',5,2],['Gold','8.5%',8.5,2,'#e8b923'],['Taiwan 0050','~9.8%',9.8,3],['S&amp;P 500','~10%',10,3],['MSCI World','10.1%',10.1,3],['Dow Jones','10.2%',10.2,3],['US REITs','10.8%',10.8,3],['Taiwan 0056<br>5 years','16.4%',16.4,4,'#ff9f43'],['Warren Buffett','19.7%',19.7,5,'#ffcf3f'],['Li Ka-shing','~21%',20.8,5,'#ffcf3f'],['Bitcoin<br><span style="color:var(--r1)">-83% drop</span>','~52%',52,6,'#f7931a',0,1]];
+const SP=116,BW=90;
+add(2,'What is a fair return?',8,
+`<div class="kick">Rule 2 · What is normal? · Per year</div><h2>What is a <em>fair</em> return?</h2>
+<div class="abs" style="left:90px;bottom:330px;width:1740px;height:460px">
+${fr.map((r,i)=>{const neg=r[2]<0,h=Math.min(400,Math.max(10,Math.abs(r[2])*18)),L=i*SP;const bar=neg?'<div class="nb" style="position:absolute;left:'+(L+16)+'px;top:100%;width:'+BW+'px;border-radius:0 0 20px 20px;background:'+r[4]+'"></div><div class="vv" style="left:'+L+'px;bottom:56px;width:'+SP+'px;font-size:32px;color:'+r[4]+'">'+r[1]+'</div>':'<div class="vb" style="left:'+(L+16)+'px;width:'+BW+'px;--h:'+h+'px;'+(r[5]?'background:rgba(34,211,142,.18);border:4px dashed var(--r2);border-bottom:0;box-sizing:border-box;':(r[4]?'background:'+r[4]+';':''))+'"></div>'+(r[6]?'<div style="position:absolute;left:'+(L+6)+'px;bottom:'+Math.round(h*0.55)+'px;width:'+(BW+20)+'px;height:18px;background:var(--bg);transform:rotate(-6deg)"></div>':'')+'<div class="vv" style="left:'+L+'px;bottom:'+(h+14)+'px;width:'+SP+'px;font-size:32px">'+r[1]+'</div>';return '<div class="st bar" data-s="'+r[3]+'">'+bar+'<div class="vl" style="left:'+L+'px;top:100%;margin-top:56px;width:'+SP+'px;font-size:20px">'+r[0]+'</div></div>'}).join('')}
+<div class="st bar" data-s="7"><div class="vb scam" style="left:${14*SP+16}px;width:${BW}px;--h:420px"></div><div class="vv" style="left:${14*SP}px;bottom:434px;width:${SP}px;font-size:32px;color:var(--r1)">Any %</div><div class="vl" style="left:${14*SP}px;top:100%;margin-top:56px;width:${SP}px;font-size:20px;color:var(--r1);font-weight:900">Any &quot;guarantee&quot; = SCAM</div></div>
+<div class="st bar" data-s="1" style="pointer-events:none"><div style="position:absolute;left:0;right:0;bottom:34px;border-top:4px dashed #ffcf3f"></div></div></div><div class="st bar" data-s="1" style="position:absolute;right:130px;top:128px;display:flex;align-items:center;gap:16px;font:900 32px Poppins;color:#ffcf3f"><span style="width:90px;border-top:4px dashed #ffcf3f"></span>Inflation 2%</div>
+<div class="abs st pop" data-s="3" style="left:800px;bottom:${330+270}px;font:900 30px Poppins;color:var(--r2);border:4px solid var(--r2);border-radius:40px;padding:6px 26px;background:rgba(40,210,130,.12)">Normal: about 10%</div>
+<div class="abs st" data-s="8" style="left:130px;top:280px;width:640px"><div class="card" style="border-color:var(--r1);padding:20px 30px"><div style="font:900 34px Poppins;color:var(--r1);letter-spacing:.06em;margin-bottom:4px">&#9888;&#65039; WARNING</div><h3 style="color:var(--r2);margin:0;font-size:38px;line-height:1.2">Past returns do not guarantee future returns.</h3></div></div>
+<div class="src" style="font-size:19px">Inflation: about 2% (Taiwan CPI 2.33%, Oct 2026). Gold: 1971 to 2025. 0050: since 2003 (to May 2023). S&amp;P 500: since 1957. MSCI World: 1970 to 2025, with dividends (our calculation from the index annual returns). Dow: since 1896, dividends reinvested (DQYDJ). US REITs: 1972 to 2025 (Nareit). 0056: 5 years to Dec 2026, with dividends. Berkshire: 1965 to 2025. Li Ka-shing: Cheung Kong 1972 to 2017, our calculation. Bitcoin: 10 years (bar cut).</div>`,
+N('A ladder of normal returns, per year. Click 1: safe places. Cash under your bed is minus 2%: Taiwan inflation is about 2% a year (the gold dashed line), so cash buys less every year. Bank deposit 1.7% and renting out a flat in Taipei about 2% are near or below inflation. Click 2: the US 10-year bond pays about 5%. Gold is about 8.5% a year since 1971, but it fell about 65% from 1980 to 1985. Click 3: the normal zone, about 10% a year over the long run, with dividends: Taiwan 0050 about 9.8% (to May 2023), the S&P 500 about 10% since 1957, MSCI World about 10.1% (1970 to 2025, our calculation from the index annual returns), the Dow about 10.2% since 1896 (dividends reinvested), and US REITs 10.8% (1972 to 2025, Nareit). Different countries, different assets, about the same answer: ordinary people can get about 10%. Click 4: Taiwan 0056 high dividend ETF: about 16.4% a year over the last 5 years with dividends, but this is a short and very strong period (2026 alone was about +72% to October), so do not expect it to repeat. Click 5: 20% a year only Warren Buffett (19.7% from 1965 to 2025) and Li Ka-shing (Cheung Kong about 21% a year from 1972 to 2017, our calculation) managed for decades. Click 6: Bitcoin looks amazing, about 52% a year over 10 years, but the bar is cut off and it fell about 83% from peak to bottom. Click 7: any guaranteed return is the scam zone, at any rate: Aofeng guaranteed only 8%. 10% is an average over decades, never a promise. Back to Rule 1. Click 8: past returns do not guarantee future returns. Message: 20% is for Buffett and Li; 10% is a realistic goal for ordinary people.','報酬率階梯，每年。第 1 下：安全的地方。現金放床底下是 -2%，台灣通膨約 2%（黃色虛線），現金每年都在縮水。銀行定存 1.7%、台北出租約 2%，都接近或低於通膨。第 2 下：美國 10 年期公債約 5%；黃金 1971 年以來約 8.5%，但 1980 到 1985 年跌了約 65%。第 3 下：正常區間，長期含股息約 10%：台灣 0050 約 9.8%（到 2023/5）、標普 500 約 10%（1957 起）、MSCI World 約 10.1%（1970 到 2025，我們用指數年報酬自己算）、道瓊約 10.2%（1896 起，股息再投資）、美國 REITs 10.8%（1972 到 2025，Nareit）。不同國家、不同資產，答案差不多：一般人有機會拿到約 10%。第 4 下：台灣 0056 高股息 ETF 近 5 年含息年化約 16.4%，但那是很短而且很強的一段（光 2026 年到 10 月就約 +72%），不要期待會重複。第 5 下：每年 20% 只有巴菲特（1965 到 2025 年 19.7%）和李嘉誠（長實 1972 到 2017 年約 21%，我們自己算）能做幾十年。第 6 下：比特幣 10 年約 52%，但長條被截斷，而且高點到低點跌過約 83%。第 7 下：任何「保證」報酬都是詐騙區，不管幾 %：澳豐只保證 8%。10% 是幾十年的平均，不是承諾。回到 Rule 1。第 8 下：過去的表現不代表未來。結論：20% 是巴菲特和李嘉誠的事，一般人的 10% 是有機會的。'));
+
+/* 19 reality check */
+add(2,'Is the promise realistic?',5,
+`<div class="kick">Rule 2 · What about you?</div><h2>NT$14,000 a year. <em>40 years.</em></h2>
+<div class="abs" style="left:130px;top:290px;width:1660px;display:flex;gap:36px;align-items:stretch">
+<div class="card st pop" data-s="2" style="flex:0 0 480px;border-color:var(--r1);text-align:center;padding:26px 20px;height:560px;box-sizing:border-box"><div style="font-size:96px;line-height:1">&#127974;</div><div style="font:900 40px Poppins;margin-top:8px">Bank deposit</div><div style="font:900 78px/1.1 Poppins;color:var(--r1);margin-top:10px">~1.7%</div><div style="font:900 50px Poppins;margin-top:14px">NT$<span data-count="0.8" data-dec="1" data-at="2">0</span>M</div><div style="font:800 28px/1.3 Nunito;color:var(--soft);margin-top:6px">You paid in NT$0.56M</div><div style="display:inline-block;margin-top:22px;font:900 32px Poppins;color:#fff;background:var(--r1);border-radius:40px;padding:8px 28px">Inflation eats it</div></div>
+<div class="card st pop" data-s="3" style="flex:1 1 auto;border-color:var(--r2);border-width:6px;text-align:center;padding:26px 24px;height:560px;box-sizing:border-box;background:rgba(40,210,130,.1)"><div style="font:900 36px Poppins;color:var(--r2)">Ordinary people can</div><div style="font:900 104px/1 Poppins;color:var(--r2);margin-top:2px">10%</div><div style="font:900 46px Poppins;margin-top:2px">NT$<span data-count="6.2" data-dec="1" data-at="3">0</span>M</div><div style="text-align:left;margin-top:14px;display:flex;flex-direction:column;gap:10px"><div class="st left" data-s="4" style="display:flex;align-items:center;gap:18px;transition-delay:0.00s"><div style="flex:0 0 66px;height:66px;border-radius:50%;background:var(--r2);display:grid;place-items:center;font-size:36px">&#128064;</div><div><div style="font:900 36px/1.1 Poppins;color:#fff">Stay curious.</div><div style="font:800 24px/1.2 Nunito;color:var(--soft)">Read the news. Know what you own.</div></div></div><div class="st left" data-s="4" style="display:flex;align-items:center;gap:18px;transition-delay:0.18s"><div style="flex:0 0 66px;height:66px;border-radius:50%;background:var(--r2);display:grid;place-items:center;font-size:36px">&#129530;</div><div><div style="font:900 36px/1.1 Poppins;color:#fff">Never one basket.</div><div style="font:800 24px/1.2 Nunito;color:var(--soft)">Spread it across many assets.</div></div></div><div class="st left" data-s="4" style="display:flex;align-items:center;gap:18px;transition-delay:0.36s"><div style="flex:0 0 66px;height:66px;border-radius:50%;background:var(--r2);display:grid;place-items:center;font-size:36px">&#129504;</div><div><div style="font:900 36px/1.1 Poppins;color:#fff">Learn the game.</div><div style="font:800 24px/1.2 Nunito;color:var(--soft)">Knowledge beats luck.</div></div></div></div></div><div class="card st pop" data-s="1" style="flex:0 0 480px;border-color:var(--gold);text-align:center;padding:26px 20px;height:560px;box-sizing:border-box"><div style="font-size:96px;line-height:1">&#127942;</div><div style="font:900 34px/1.2 Poppins;margin-top:8px">Buffett &amp; Li Ka-shing</div><div style="font:900 78px/1.1 Poppins;color:var(--gold);margin-top:10px">20%</div><div style="font:900 50px Poppins;margin-top:14px">NT$<span data-count="102.8" data-dec="1" data-at="1">0</span>M</div><div style="font:800 28px/1.3 Nunito;color:var(--soft);margin-top:6px">Over NT$100 million</div><div style="display:inline-block;margin-top:22px;font:900 32px Poppins;color:#2b2000;background:var(--gold);border-radius:40px;padding:8px 28px">Very, very rare</div></div></div>
+<div class="bridge st" data-s="5" style="color:var(--r2)">10% is within reach. Now see what time does to it.</div>`,
+N('Redesign of the what-about-you page: the same NT$14,000 saved every year for 40 years, three kinds of return. Click 1: 20% a year gives about NT$102.8 million, the famous promise, but only Warren Buffett and Li Ka-shing did it for decades. Very, very rare. Click 2: bank deposit, about 1.7% a year: about NT$0.8 million, barely more than the NT$0.56 million you paid in, and inflation (about 2%) eats it. Leaving money in a bank, or at zero interest, is the quiet way to lose. Click 3: the middle, 10% a year: about NT$6.2 million. Ordinary people can do this. Click 4: how: stay curious (read the news, know what you own), never one basket (spread your money across many assets), learn the game (knowledge beats luck). Click 5: bridge to the next page: 10% is within reach, now see what time and compounding do to it. Figures: future value of NT$14,000 a year for 40 years at constant rates; not a forecast. Past returns do not guarantee future returns.','同樣每年存 NT$14,000、存 40 年，三種報酬率。第 1 下：20% 約 1.028 億，就是那句名言，但只有巴菲特和李嘉誠做了幾十年，非常非常少見。第 2 下：銀行定存約 1.7%：約 80 萬，只比你存進去的 56 萬多一點，而且通膨（約 2%）會吃掉。錢放銀行或完全不生息，是最安靜的賠錢。第 3 下：中間的 10%：約 620 萬，一般人做得到。第 4 下：怎麼做：保持好奇（多看新聞、知道自己買了什麼）、不要把雞蛋放同一個籃子（分散投資）、學會這個遊戲（知識勝過運氣）。第 5 下：轉場到下一頁：10% 做得到，接著看時間和複利會怎麼放大它。數字為每年固定報酬下的期末價值，不是預測。過去的表現不代表未來。'));
+
+/* 16 snowball */
+add(2,'The snowball',3,
+`<div class="kick">Rule 2 · Time is your best friend</div><h2>Same NT$14,000 a year. <em>Three rates.</em></h2>
+<div class="dek">Saved every year for 40 years. Watch the scale change.</div>
+<svg id="snow" class="abs" viewBox="0 0 1100 560" style="left:110px;top:370px;width:1040px;height:560px;overflow:visible"></svg>
+<div class="abs" style="right:130px;top:330px;width:560px;display:flex;flex-direction:column;gap:14px">
+${[['Simple interest 2%','778400','#a9a5c8','1'],['Compound interest 2%','845628','#4dd2ff','2'],['Compound interest 10%','6196296','#22d48a','3']].map(c=>'<div class="card st" data-s="'+c[3]+'" style="border-color:'+c[2]+';padding:14px 28px"><p style="font-size:28px;margin:0">'+c[0]+'</p><div style="font:900 58px/1.1 Poppins;color:'+c[2]+'">NT$<span data-count="'+c[1]+'" data-at="'+c[3]+'">0</span></div></div>').join('')}</div>
+<div class="src">NT$14,000 saved at the end of each year for 40 years, no withdrawals. Past returns do not guarantee future returns.</div>`,
+N('Same as the last page: NT$14,000 saved every year for 40 years, three different rates. Click 1: simple interest at 2% a year: NT$778,400 (you paid in NT$560,000), because each deposit only earns interest on itself. Click 2: compound interest at 2%: NT$845,628. Better, but not magic; the picture is still almost flat. Click 3: compound interest at 10%, about the long-run stock market: NT$6,196,296, matching the 6.2 million on the last page. Notice the scale of the chart jumps, and the first two lines look flat next to it. Same money, same time: the only difference is the rate. Figures are calculated with constant yearly returns, not a forecast.','跟上一頁一樣：每年存 NT$14,000、存 40 年，三種不同利率。第 1 下：單利 2%：NT$778,400（你只存進去 560,000），因為每筆存款只對自己計息。第 2 下：複利 2%：NT$845,628，比較好但不神奇，圖看起來還是幾乎平的。第 3 下：複利 10%（接近長期股市）：NT$6,196,296，跟上一頁的 620 萬一致。注意圖的刻度跳了一級，前兩條線在旁邊看起來是平的。同樣的錢、同樣的時間，差別只有報酬率。數字是假設每年報酬固定算出來的，不是預測。'),
+(el,k,fwd)=>{const s=el.querySelector('#snow');const W=1100,H=560,m={l:150,r:20,t:20,b:60},x=t=>m.l+t/40*(W-m.l-m.r);const L=[['#a9a5c8',t=>14000*(t+0.02*t*(t-1)/2)],['#4dd2ff',t=>14000*((1.02**t-1)/.02)],['#22d48a',t=>14000*((1.1**t-1)/.1)]];const mx=k>=3?7.5e6:1e6;const y=v=>H-m.b-v/mx*(H-m.t-m.b);const fm=v=>v>=1e6?(v/1e6)+'M':v>=1e3?(v/1e3)+'K':v;
+const key=k+(fwd?'f':'b');if(s._k===key)return;s._k=key;let g='';[0,1,2,3,4,5].forEach(q=>{const v=mx*q/5;g+='<path d="M'+m.l+' '+y(v)+'H'+(W-m.r)+'" stroke="#2e2b4d" stroke-width="2"/><text x="'+(m.l-14)+'" y="'+(y(v)+9)+'" text-anchor="end" font-size="26" font-weight="800" fill="#8d8aab" font-family="Nunito">'+fm(Math.round(v))+'</text>'});[0,10,20,30,40].forEach(t=>g+='<text x="'+x(t)+'" y="'+(H-14)+'" text-anchor="'+(t==40?'end':'middle')+'" font-size="26" font-weight="800" fill="#8d8aab" font-family="Nunito">Year '+t+'</text>');
+let ln='';for(let n=0;n<Math.min(k,3);n++){let d='';for(let t=0;t<=40;t++)d+=(t?'L':'M')+x(t)+' '+y(L[n][1](t));ln+='<path class="ln'+n+'" pathLength="1" d="'+d+'" fill="none" stroke="'+L[n][0]+'" stroke-width="'+8+'" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:'+(n==k-1&&fwd?1:0)+'"/>'}
+s.innerHTML=g+ln;if(k>=1&&fwd){const pth=s.querySelector('.ln'+(k-1));void pth.getBoundingClientRect();pth.style.transition='stroke-dashoffset '+(k==3?2:1.2)+'s ease-out';pth.style.strokeDashoffset=0}});
+
+/* 17 rule of 72 */
+add(2,'Rule of 72',5,
+`<div class="kick">Rule 2 · A trick to do in your head</div><h2>When will my money <em>double</em>?</h2>
+<div style="font:900 60px Poppins;margin-top:24px"><span style="color:var(--gold)">72</span> &divide; yearly return = <span style="color:var(--r2)">years to double</span></div>
+<div class="abs" style="left:130px;right:130px;top:410px">
+${[[2,'Time deposit',36],[6,'Balanced fund',12],[10,'Stocks, long run',7.2],[20,'Very hard to keep up',3.6]].map((r,i)=>'<div class="r72 st" data-s="'+(i+1)+'" style="--w:'+(r[2]/36*100)+'%"><div class="p">'+r[0]+'%</div><div class="w">'+r[1]+'</div><div class="tl"></div><div class="y">'+r[2]+' yrs</div></div>').join('')}</div>
+<div class="bridge st pop" data-s="5" style="color:var(--r2)">That was Rule 2. Let us sum it up.</div>`,
+N('Divide 72 by the yearly return. One row per click: 2% takes 36 years, 10% about 7 years. You can also use it to check any promise: "doubles in 3 years" means about 24% a year, higher than Buffett. Think of Rule 1. Click 5: that was Rule 2, now we sum it up.','72 除以年報酬率，就是翻倍要幾年。每點一下一列：2% 要 36 年，10% 大約 7 年。也可以用它檢查任何承諾：「三年翻倍」等於年報酬約 24%，比巴菲特還高，就要想到 Rule 1。第 5 下：第二章講完了，接著做總結。'));
+
+/* 17b rule 2 summary */
+add(2,'Rule 2 summary',6,
+`<div class="kick">Rule 2 · Summary</div><h2>Put money in the <em>right place.</em></h2>
+<div class="abs" style="left:130px;right:130px;top:290px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+${[['&#127822;','Own the company','Not just the product.'],['&#127919;','Be realistic','10% is normal. 20% is rare.'],['&#129530;','Spread the risk','Not one basket. Many assets.'],['&#9203;','Use time','Compounding works. Be patient.']].map((q,i)=>'<div class="card st pop" data-s="'+(i+1)+'" style="border-color:var(--r2);height:210px;box-sizing:border-box;display:flex;align-items:center;gap:34px;padding:0 44px"><div style="font-size:110px;line-height:1">'+q[0]+'</div><div><div style="font:900 30px Poppins;color:var(--r2)">POINT '+(i+1)+'</div><h3 style="font-size:50px;margin:2px 0 0">'+q[1]+'</h3><p style="font-size:32px;margin-top:6px">'+q[2]+'</p></div></div>').join('')}</div>
+<div class="abs st pop" data-s="5" style="left:130px;right:130px;top:770px;height:92px;border:4px solid var(--r2);border-radius:46px;background:rgba(40,210,130,.12);display:flex;align-items:center;justify-content:center;gap:20px;font:900 40px Poppins;color:#fff">NT$14,000 a year &times; 40 years &rarr; <span style="color:var(--r2)">NT$6.2M</span> <span style="font:800 28px Nunito;color:var(--soft)">(at 10%)</span></div>
+<div class="abs st pop" data-s="6" style="left:130px;right:130px;top:880px;height:100px;border:4px solid var(--r3);border-radius:50px;background:rgba(155,135,255,.16);display:flex;align-items:center;justify-content:center;gap:18px;font:900 38px Poppins;color:#fff">How about <span style="color:var(--r3)">NT$140,000</span> a year? &rarr; <span style="color:var(--gold)">NT$62M</span> &middot; Earn more. Save more.</div>`,
+N('Chapter 2 in one page: put money in the right place. Click 1: own the company, not just the product (the Apple example: US$499 on an iPhone or US$499 of Apple stock). Click 2: be realistic: about 10% a year is normal for ordinary people, 20% is only for Buffett and Li Ka-shing. Click 3: spread the risk: do not put all your money in one basket (the five Cheung Kong businesses, MSCI World, many assets). Click 4: use time and compound interest: let compound interest do the work, and be patient (the rule of 72); cash under the bed and bank deposits lose to inflation, so do not leave money idle. Click 5: recall the example: NT$14,000 a year for 40 years at 10% is about NT$6.2 million. Click 6: how about NT$140,000 a year, ten times as much? At the same 10% it becomes about NT$62 million (ten times, because the future value scales with the amount saved). The rate is hard to change; the starting money is what we can grow. That is Rule 3: invest in yourself.','第二章用一頁總結：把錢放在對的地方。第 1 下：擁有公司，而不只是買產品（蘋果的例子：499 美元買 iPhone，或買 499 美元的蘋果股票）。第 2 下：要實際：一般人每年約 10% 算正常，20% 只有巴菲特和李嘉誠。第 3 下：分散風險：不要把所有錢放在同一個籃子（長實的五個事業、MSCI World、多種資產）。第 4 下：善用時間和複利：讓複利替你工作，而且要有耐心（72 法則）；錢放床底下或銀行定存會輸給通膨，所以不要讓錢閒置。第 5 下：回顧例子：每年 14,000、40 年、10%，約 620 萬。第 6 下：如果一年存 14 萬呢？同樣 10% 會變成約 6,200 萬（存的金額放大 10 倍，結果也放大 10 倍）。報酬率很難改變，但起始的錢可以想辦法變大，這就是 Rule 3：投資自己。'));
+
+/* 20 rule 3 opener */
+add(3,'Rule 3: Invest in yourself',5,
+`<div style="position:relative;z-index:2;width:760px"><div class="kick" style="color:#fff;opacity:.8">Rule 3</div><h1 style="font-size:120px;line-height:1.14">Invest in<br>your<span id="sf" style="transition:color .5s,text-shadow .5s">self</span> first.</h1>
+<div style="font:800 38px/1.35 Nunito;margin-top:30px">Before the stock market, build the person who earns the money.</div>
+</div><div class="abs" style="left:130px;right:130px;top:770px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;z-index:3">
+${[['&#128170;','<b>S</b>trength','Health is your base.'],['&#128483;&#65039;','<b>E</b>xpression','Say it clearly. Earn more.'],['&#128293;','<b>L</b>ove','Love it, then master it.'],['&#129529;','<b>F</b>ailures','Cheap lessons when you are young.']].map((c,i)=>'<div class="st pop" data-s="'+(i+1)+'" style="background:rgba(255,255,255,.18);border-radius:26px;padding:20px 26px;white-space:nowrap;font:900 38px Poppins">'+'Your '+c[1]+'<div style="font:700 27px/1.25 Nunito;margin-top:8px;opacity:.95;white-space:normal">'+c[2]+'</div></div>').join('')}</div>
+<div id="grow" class="abs" style="left:1040px;top:320px;width:760px;height:400px;transition:transform 1s cubic-bezier(.34,1.56,.64,1);transform-origin:center">${BILL(0,0,1,-4,'')}</div>`,
+N('Rule 3. Watch the banknote grow with each click: four ways to invest in yourself. Your Strength (health), your Expression (communication), your Love (passion) and your Failures (mistakes are cheap lessons when you are young). Click 5: the first letters spell SELF, and the word self lights up in the title.','第三個建議。每點一下，鈔票就長大一點：投資自己的四件事。Strength 身體、Expression 溝通表達、Love 熱情、Failures 錯誤是年輕時便宜的學費。第 5 下：四個字母拼成 SELF，標題裡的 self 會亮起來。'),
+(el,k)=>{el.querySelector('#grow').style.transform='scale('+(.4+Math.min(k,4)*.15)+')';const sf=el.querySelector('#sf');sf.style.color=k>=5?'#ffd04a':'';sf.style.textShadow=k>=5?'0 0 40px rgba(255,208,74,.9)':'none';el.querySelectorAll('.st b').forEach(b=>{b.style.color='#ffd04a';b.style.fontSize='1.25em'})});
+
+/* 21 Maggiulli */
+add(3,'Your problem is your income',2,
+`<div class="kick">Rule 3 · The real problem</div>
+<div class="abs" style="left:130px;top:190px;width:820px"><div class="tw"><div class="who2"><div class="av">NM</div><div><b>Nick Maggiulli</b><small>author of <i>Just Keep Buying</i></small></div></div>
+<p>"Hot take: Personal finance education is overrated. You can teach someone about compound interest, budgeting, and investing, but it won't make much of a difference if they're only making $35,000 a year.</p><p style="font-weight:900;margin:0">Their problem isn't their knowledge. It's their income."</p></div></div>
+<div class="abs" style="right:130px;top:210px;width:800px">
+<div class="st" data-s="1"><div style="font:900 50px Poppins">NT$14,000 &times; 10% a year</div><div class="num" style="color:#a9a5c8">= NT$1,400</div><div style="margin-top:22px;display:flex;align-items:center;gap:18px"><div style="width:800px;height:44px;border-radius:22px;background:rgba(255,255,255,.1);flex:none"><div style="width:8px;height:44px;border-radius:22px;background:#ff6b7a"></div></div></div><div style="font:800 30px Nunito;color:#ff9aa6;margin-top:10px">&#8592; one dinner, then it is gone</div></div>
+<div class="st" data-s="2" style="margin-top:44px"><div style="font:900 50px Poppins">NT$1,400,000 &times; 10% a year</div><div class="num" style="color:var(--gold);font-size:120px">= NT$140,000</div><div style="margin-top:22px;width:800px;height:44px;border-radius:22px;background:rgba(255,255,255,.1)"><div style="width:800px;height:44px;border-radius:22px;background:linear-gradient(90deg,#ffd04a,#ffb21e);box-shadow:0 0 30px rgba(255,208,74,.5)"></div></div><div style="font:800 30px Nunito;color:var(--gold);margin-top:10px">Same 10%. 100&times; the money.</div></div></div>
+<div class="bridge st" data-s="2" style="color:var(--r3);transition-delay:.6s">In your 20s, grow your income first.</div>`,
+N('A tweet from Nick Maggiulli. Investing tricks matter less when income is small. Click 1: you finally saved NT$14,000, then spent a whole year investing at 10% a year, and you earned only NT$1,400. One dinner and it is gone. Click 2: 10% of NT$1,400,000 is 140,000, a hundred times more, with the same 10%. In your twenties, the best return comes from raising your own value.','《持續買進》作者 Maggiulli 的推文：收入太低時，理財知識幫助有限。第 1 下：好不容易存了 14,000，花一整年投資，年報酬 10% 也才賺 1,400，吃一頓飯就沒了。第 2 下：一百四十萬的 10% 是十四萬，同樣 10%，金額差 100 倍。二十幾歲時，報酬最高的投資是提高自己的價值。'));
+
+/* 22 salary ladder */
+const lad=[['NT$30K','360K / yr',''],['NT$50K','600K / yr','167%'],['NT$100K','1.2M / yr','330%'],['NT$200K','2.4M / yr','670%'],['NT$500K','6M / yr','1670%'],['NT$833K','10M / yr','2780%']];
+const WM=['&#128694;','&#129489;&#8205;&#127891;','&#129489;&#8205;&#127891;','&#129489;&#8205;&#127891;','&#129489;&#8205;&#9877;&#65039;','&#129333;'],WB=['','&#127891;','&#9992;&#65039;','&#127963;&#65039;','&#128161;','&#129309;'],WT=['','Master, Taiwan','Master, abroad','Ivy League','Real expert','Soft skills'];
+add(3,'The salary ladder',5,
+`<div class="kick">Rule 3 · Climb the ladder</div><h2>Every step up changes <em>everything</em>.</h2><div class="dek">Monthly salary, in NT$.</div>
+<div class="stair">${lad.map((l,i)=>'<div class="step" style="left:'+(i*278)+'px;height:'+(60+i*84)+'px"><div class="pc">'+l[2]+'</div><div class="sl">'+l[0]+'<small>'+l[1]+'</small></div></div>').join('')}
+<div class="walker" id="wk"><span id="wp" style="display:inline-block;transform:scaleX(-1)">&#128694;</span><span id="wb" style="position:absolute;right:-34px;top:-38px;font-size:62px"></span><span id="wt" style="position:absolute;left:50%;top:-104px;transform:translateX(-50%);white-space:nowrap;font:900 30px Poppins;color:var(--gold);background:rgba(14,13,26,.85);border:3px solid var(--gold);border-radius:30px;padding:4px 20px;opacity:0;transition:opacity .4s"></span></div></div>`,
+N('The salary ladder from my finance club talk, monthly salary from NT$30K to NT$833K (NT$10 million a year). Each click, our student climbs one step. The percentages compare each salary with NT$30K: NT$50K is 167% of it, NT$833K is about 2,780%. Think of it as the return on investing in yourself. Each step up changes what is possible. The walker now faces right and changes at every step: NT$50K needs a master degree in Taiwan; NT$100K maybe a master degree abroad; NT$200K a better school, such as a US top-ten or Ivy League school (within reach, not a guarantee); NT$500K means choosing an industry and being a real expert in finance, AI, medicine or law; NT$833K and above comes from soft skills: talk to anyone, lead people, and bring others a chance to make money. These ranges are my own experience, not official statistics.','中山女中金融社那份的薪水階梯，月薪從 3 萬到 83.3 萬（年薪一千萬）。每點一下，小人往上爬一階。百分比是跟 3 萬相比：5 萬是 3 萬的 167%，83.3 萬約是 2,780%，可以當作投資自己的報酬率。往上爬一階，能做的事就完全不同。小人現在面向右邊，每一階外型會變：月薪 5 萬需要國內碩士；10 萬可能要國外碩士；20 萬要更好的學校，例如美國前十名或常春藤（有機會，不是保證）；50 萬要選行業並有真專業（金融、AI、醫生、律師）；83 萬以上靠軟實力：跟誰都能溝通、有領導力、能幫別人帶來賺錢的機會。這些級距是個人經驗，不是官方統計。'),
+(el,k)=>{const w=el.querySelector('#wk');w.style.left=(k*278+70)+'px';w.style.bottom=(60+k*84+(k?62:0))+'px';w.querySelector('#wp').innerHTML=WM[k];w.querySelector('#wb').innerHTML=WB[k];const t=w.querySelector('#wt');t.textContent=WT[k];t.style.opacity=k?1:0;el.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i<=k&&i>0))});
+
+/* 23 world pay */
+const wp=[['&#127481;&#127484;','Taiwan · finance average',107,'NT$107K',1,1],['&#127481;&#127484;','Taiwan · financial holdings',133,'NT$133K',1,1],['&#127469;&#127472;','Hong Kong · banking, mid level',242,'NT$162K–323K',2],['&#127480;&#127468;','Singapore · finance median',231,'NT$231K',2],['&#127462;&#127466;','Dubai · finance manager',243,'NT$177K–309K',2],['&#127480;&#127468;','Singapore · investment bank director',938,'NT$938K',3]];
+add(3,'What finance pays around the world',3,
+`<div class="kick">Rule 3 · From our city tour</div><h2>Where the ladder can <em>take you</em>.</h2><div class="dek">Monthly pay in NT$, from the cities we visited this term.</div>
+<div class="abs" style="left:130px;right:130px;top:380px">${wp.map(r=>'<div class="wb st'+(r[5]?' tw2':'')+'" data-s="'+r[4]+'" style="--w:'+(r[2]/938*100)+'%"><div class="f">'+r[0]+'</div><span>'+r[1]+'</span><i></i><b>'+r[3]+'</b></div>').join('')}</div>
+<div class="src">From our Hong Kong, Singapore and Dubai lectures: DGBAS; MOM Singapore; recruiter salary guides (Morgan McKinley, Hays, Michael Page). Definitions differ; figures are a guide only.</div>`,
+N('A recap of the pay slides from our city lectures. Click 1: Taiwan. Click 2: Hong Kong, Singapore and Dubai mid-level. Click 3: an investment bank director in Singapore. English, skills and the courage to go abroad are part of investing in yourself.','城市課薪資頁的總整理。第 1 下：台灣。第 2 下：香港、新加坡、杜拜中階。第 3 下：新加坡投行董事。英文、專業、敢出國的勇氣，都是投資自己的一部分。'));
+
+/* 24 AI */
+const ERA=[['&#128224;','1980s','Fax and neat handwriting','Work was paper.'],['&#128196;','1990s','Microsoft Office','Everyone had to learn it.'],['&#127760;','2000s','Internet and email','Work moved online.'],['&#128241;','2010s','Phones and apps','Work moved into your pocket.'],['&#129302;','Now','AI','Your first must-learn at work.'],['&#10067;','Next','???','Something new is coming.']];
+add(3,'Keep learning',6,
+`<div class="kick">Rule 3 · Staying current</div><h2>The world keeps changing. <em>So must you.</em></h2>
+<div class="dek">Every decade has something new to learn at work.</div>
+<div class="abs" style="left:130px;right:130px;top:410px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+${ERA.map((c,i)=>{const ai=i==4,nx=i==5;return '<div class="card st pop" data-s="'+(i+1)+'" style="padding:24px 12px;text-align:center;border-color:'+(ai?'var(--gold)':'var(--r3)')+';'+(nx?'border-style:dashed;':'')+(ai?'background:rgba(255,208,74,.14);box-shadow:0 0 50px rgba(255,208,74,.35);transform-origin:center;':'')+'"><div style="font-size:72px;line-height:1">'+c[0]+'</div><div style="font:900 30px Poppins;color:var(--gold);margin-top:12px">'+c[1]+'</div><h3 style="font-size:'+(ai?'56px':'30px')+';margin:8px 0 0;line-height:1.1">'+c[2]+'</h3><p style="font-size:24px;margin-top:10px">'+c[3]+'</p></div>'}).join('')}</div>
+<div class="abs st" data-s="6" style="left:130px;right:130px;top:850px;font:900 50px/1.15 Poppins">Old experience alone will not keep you in the job. <span style="color:var(--r3)">Keep learning.</span></div>`,
+N('The message: keep up with the times and keep learning, all the time. The world keeps changing. AI is only one example. Many years ago, everyone had to learn Microsoft Office. For students today, AI is the new world, the first thing they must learn when they start work. Click 1: the 1980s, when you had to know how to use a fax machine and write neat handwriting. Click 2: Office. Click 3: Internet and email. Click 4: smartphones and apps. Click 5: AI, the first must-learn for your generation. Click 6: the next thing is something we do not know yet. Every ten years there is a new technology or new knowledge to learn. Even if I started my career again today, I would have to learn new things to survive at work. I could not rely on old experience. The decades on this page are a general illustration, not exact dates. A line from the old slide, if you want it: AI gives speed, you give judgment.','重點：要跟上時代，隨時保持學習。世界一直在變，AI 只是一個例子。很多年前大家都要學 Microsoft Office；對現在的學生來說，AI 就是新世界，是進入職場第一個一定要學的東西。第 1 下：1980 年代要會用傳真機、字要寫得漂亮。第 2 下：Office。第 3 下：網路與電子郵件。第 4 下：智慧型手機與 App。第 5 下：AI，你們這一代第一個必學的東西。第 6 下：下一個是什麼，我們現在還不知道。每十年都會有新的科技或新的知識需要學習。就算讓我重來一次，我也必須學新知識才能在職場生存，不可能靠過去的經驗。頁面上的年代只是大致示意，不是精確日期。舊頁面有一句可以口頭帶：AI 給速度，你給判斷。'));
+
+/* 25 Buffett */
+let ppl='';[[1150,230,230,'#6c58e8'],[1530,360,200,'#8b78ff'],[1200,600,250,'#5a46d6'],[1570,650,170,'#a493ff'],[1000,470,150,'#7a66f0']].forEach((p,i)=>ppl+='<div class="ppl st pop" data-s="1" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+p[2]+'px;height:'+p[2]+'px;background:'+p[3]+';font-size:'+(p[2]*.4)+'px;transition-delay:'+(i*.1)+'s">&#11088;</div>');
+add(3,'Hang out with people better than you',1,
+`<div class="kick">Rule 3 · Last word from Omaha</div>
+<div class="abs" style="left:130px;top:240px;width:860px;font:900 108px/1.05 Poppins;letter-spacing:-.03em">"Hang out with people <span style="color:var(--r3)">better</span> than you."</div>
+<div class="abs" style="left:130px;top:700px;width:860px"><div style="font:800 40px/1.3 Nunito;color:var(--soft)">"The world will not change for you. You must adapt to the world."</div><div style="font:900 30px Nunito;margin-top:16px">Warren Buffett</div></div>
+${ppl}<div class="ppl" style="left:1440px;top:520px;width:120px;height:120px;background:var(--gold);color:#3b2a00;z-index:2">YOU</div>`,
+N('Two Buffett lines to close Rule 3. Click 1: the people around you appear. They shape what you think is normal. Choose them well.','用巴菲特的兩句話收尾第三個建議。第 1 下：你身邊的人出現。他們決定你覺得什麼是「正常」，要慎選。'));
+
+/* 25b rule 3 summary */
+add(3,'Rule 3 summary',5,
+`<div class="kick">Rule 3 · Summary</div><h2>Invest in your<em>self</em> first.</h2>
+<div class="abs" style="left:130px;right:130px;top:290px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+${[['&#128170;','Build your SELF','Strength. Expression. Love. Failures.'],['&#128200;','Earn more first','Same 10%. 100&times; the money.'],['&#129692;','Climb the ladder','Skills, school, industry, soft skills.'],['&#128218;','Keep learning','New tools. Better people.']].map((q,i)=>'<div class="card st pop" data-s="'+(i+1)+'" style="border-color:var(--r3);height:210px;box-sizing:border-box;display:flex;align-items:center;gap:34px;padding:0 44px"><div style="font-size:110px;line-height:1">'+q[0]+'</div><div><div style="font:900 30px Poppins;color:var(--r3)">POINT '+(i+1)+'</div><h3 style="font-size:50px;margin:2px 0 0">'+q[1]+'</h3><p style="font-size:32px;margin-top:6px">'+q[2]+'</p></div></div>').join('')}</div>
+<div class="abs st pop" data-s="5" style="left:130px;right:130px;top:800px;height:110px;border:4px solid var(--gold);border-radius:55px;background:rgba(255,208,74,.12);display:flex;align-items:center;justify-content:center;gap:20px;font:900 44px Poppins;color:#fff">Your first step up: <span style="color:var(--gold)">the interview on 24 December</span> &rarr;</div>`,
+N('Chapter 3 in one page: invest in yourself first. Click 1: build your SELF: Strength (health), Expression (communication), Love (passion), Failures (cheap lessons when you are young). Click 2: grow your income first: the same 10% on NT$14,000 is one dinner, on NT$1.4 million it is NT$140,000. Click 3: climb the ladder: a degree, a better school, the right industry, and soft skills. Click 4: keep learning: AI today, something else tomorrow, and hang out with people better than you. Click 5: bridge: your first step up the ladder is next week, the interview on 24 December.','第三章用一頁總結：先投資自己。第 1 下：打造你的 SELF：Strength 身體、Expression 溝通、Love 熱情、Failures 年輕時便宜的學費。第 2 下：先提高收入：同樣 10%，一萬四只賺一頓飯，一百四十萬賺十四萬。第 3 下：爬階梯：學歷、更好的學校、對的行業、軟實力。第 4 下：持續學習：今天是 AI，明天是別的，還有跟比你優秀的人在一起。第 5 下：橋接：爬上階梯的第一步就是下週 12/24 的面試。'));
+
+/* 26 see you 24 Dec */
+add(0,'See you on 24 December',6,
+`<div class="kick" style="color:var(--gold)">Your first step up the ladder</div><h2>See you on <span style="color:var(--r1)">24 December</span>.</h2>
+<div class="dek">Your final exam: a group interview in English, 4 to 5 people per group.</div>
+<div class="abs" style="left:150px;top:410px"><div class="cal"><div>DEC</div><b>24</b></div></div>
+<div class="abs" style="left:760px;right:130px;top:350px">${['Study the job description','Tailor your CV. Print it on A4.','Dress professionally','Arrive early and be on time','Handshake, eye contact, small talk','Ask one question at the end'].map((t,i)=>'<div class="todo" data-s="'+(i+1)+'"><i>&#10003;</i>'+t+'</div>').join('')}</div>`,
+N('Next week, the group interview is your first step up the ladder. Six things to do, one tick per click: study the job description of your group, tailor your CV to it and print it on A4, dress professionally, arrive early, show good manners (handshake, eye contact, small talk), and ask one question at the end, because asking a last question is part of the score. Remind them of their group and time slot.','下週的小組面試就是爬上階梯的第一步。六件事，每點一下打一個勾：讀懂你們組的職缺說明、針對職缺修改 CV 並印成 A4、穿著專業、提早到、禮貌（握手、眼神、small talk）、最後提一個問題，因為最後提問也有計分。提醒同學自己的組別和時段。'));
+
+/* 27 closing */
+add(0,'The best investment is in yourself',0,
+`<div class="abs" style="left:560px;top:180px;width:800px;height:500px;border-radius:50%;background:#ffb627;filter:blur(160px);opacity:.28"></div>
+<div class="abs" style="left:0;right:0;top:170px;text-align:center"><div class="kick" style="color:var(--gold)">The last line</div>
+<div style="font:900 120px/1.05 Poppins;letter-spacing:-.035em;margin:10px auto 0;max-width:1600px">The best investment<br>you can make is in <span style="color:var(--r3)">yourself</span>.</div>
+<div style="font:800 46px Nunito;color:var(--soft);margin-top:50px">You are richer than you think. You have time.</div>
+<div style="display:flex;gap:26px;justify-content:center;margin-top:60px"><span class="pill" style="background:var(--r1)">Don't lose money</span><span class="pill" style="background:var(--r2)">Right place</span><span class="pill" style="background:var(--r3)">Invest in yourself</span></div></div>`,
+N('Close. You are young: you have time, which is the one thing money cannot buy. Thank the class.','結尾。你們年輕，有時間，這是錢買不到的東西。謝謝大家。'));
+
+/* ===== engine ===== */
+const stage=document.getElementById('stage'),notes=document.getElementById('notes'),over=document.getElementById('over'),pres=document.getElementById('pres');
+let cur=0,k=0,el=null,t0=Date.now(),sc=1;
+const fit=()=>{const pw=document.body.classList.contains('pres')?innerWidth*.66:innerWidth;sc=Math.min(pw/1920,innerHeight/1080);stage.style.setProperty('--sc',sc);stage.style.left=(pw/2)+'px';stage.style.transform='translate(-50%,-50%) scale('+sc+')'};
+const progress=i=>{if(i===0)return '';const sec=S[i].sec;let h='<div class="pg">';for(let q=1;q<=3;q++){const idx=S.map((x,j)=>x.sec===q?j:-1).filter(j=>j>=0);let f=0;if(sec>q||(sec===0&&i>idx[idx.length-1]))f=1;else if(sec===q)f=(i-idx[0]+1)/idx.length;h+='<div class="seg s'+q+(sec===q?' now':'')+'"><b>Rule '+q+'</b><div class="tr"><i style="width:'+Math.round(f*100)+'%"></i></div></div>'}return h+'</div>'};
+const isOpener=i=>/^Rule \d:/.test(S[i].title);
+const SHOWNUM=false; /* temporary page numbers for review: set to false to hide */
+const mk=i=>{const d=document.createElement('div');d.className='slide'+(S[i].sec?' s'+S[i].sec:'')+(isOpener(i)?' full':'');d.innerHTML=S[i].html+progress(i)+(SHOWNUM?'<div class="pgn">'+(i+1)+'</div>':'');return d};
+const fmt=(v,dec)=>dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');
+const counters=fwd=>{el.querySelectorAll('[data-count]').forEach(c=>{const at=+c.dataset.at,to=+c.dataset.count,dec=+(c.dataset.dec||0);if(k>=at){if(c.dataset.done)return;c.dataset.done=1;if(!fwd||k>at){c.textContent=fmt(to,dec);return}const s0=performance.now(),ms=1300;const f=t=>{const p=Math.min(1,(t-s0)/ms);c.textContent=fmt(to*(1-Math.pow(1-p,3)),dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else{delete c.dataset.done;c.textContent=fmt(0,dec)}})};
+const step=fwd=>{if(!el)return;el.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',+e.dataset.s<=k));counters(fwd);if(S[cur].fx)S[cur].fx(el,k,fwd);if(fwd&&((cur===3&&k===1)||(cur===5&&k===2))){stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')}};
+const show=(i,back)=>{if(i<0||i>=S.length)return;const old=el;if(old){old.classList.add('leave');setTimeout(()=>old.remove(),300)}cur=i;k=back?S[i].steps:0;el=mk(i);el.classList.add('enter');stage.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>step(!back)));if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));renderNotes()};
+const renderNotes=()=>{const s=S[cur],head='Slide '+(cur+1)+' / '+S.length+' · '+s.title+(s.steps?' · click '+k+' / '+s.steps:'');notes.innerHTML='<div class="m">'+head+'</div>'+s.notes;pres.querySelector('.cnt').textContent=head;pres.querySelector('.nt').innerHTML=s.notes;pres.querySelector('.nx').textContent=cur+1<S.length?'Next: '+S[cur+1].title:'End of deck'};
+const next=()=>{if(k<S[cur].steps){k++;step(true);renderNotes()}else show(cur+1)};
+const prev=()=>{if(k>0){k--;step(false);renderNotes()}else show(cur-1,true)};
+const toggleOver=()=>{if(over.classList.toggle('on')){const g=over.querySelector('.g');g.innerHTML='';const cs=['#ffcf3f','#ff4d5e','#22d48a','#9b87ff'];S.forEach((s,i)=>{const t=document.createElement('div');t.className='t'+(i===cur?' cur':'');t.style.setProperty('--c',cs[s.sec]);t.innerHTML='<u>'+(i+1)+'</u>'+s.title;t.onclick=()=>{over.classList.remove('on');show(i)};g.appendChild(t)})}};
+setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);pres.querySelector('.tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+pres.querySelector('.tm').onclick=()=>{t0=Date.now()};
+addEventListener('keydown',e=>{const c=e.key;if(['ArrowRight','PageDown',' ','Enter'].includes(c)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(c)){e.preventDefault();prev()}else if(c==='n'||c==='N')notes.classList.toggle('on');else if(c==='p'||c==='P'){document.body.classList.toggle('pres');fit()}else if(c==='o'||c==='O')toggleOver();else if(c==='b'||c==='B')document.getElementById('blk').classList.toggle('on');else if(c==='f'||c==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}else if(c==='Home')show(0);else if(c==='End')show(S.length-1)});
+stage.addEventListener('click',next);
+document.getElementById('blk').onclick=()=>document.getElementById('blk').classList.remove('on');
+addEventListener('resize',fit);
+const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];
+fit();show(h&&h<=S.length?h-1:0);
+}
+</script>
+</body>
+</html>
